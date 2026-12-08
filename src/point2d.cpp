@@ -61,8 +61,12 @@ point2d rotate90ccw(point2d a) {
     return point2d{-a.y, a.x};
 }
 
+double square_norm(point2d a) {
+    return a.x*a.x + a.y*a.y;
+}
+
 double norm(point2d a) {
-    return std::sqrt(a.x*a.x + a.y*a.y);
+    return std::sqrt(norm(a));
 }
 
 point2d unit(point2d a) {
