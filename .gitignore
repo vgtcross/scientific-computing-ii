@@ -44,9 +44,8 @@
 *.app
 
 # Build directories
-[Bb]uild/
-[Bb]uild-*/
-cmake-build-*/
+build/*
+!build/Makefile
 
 # Temporary files
 *.tmp
