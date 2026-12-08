@@ -1,6 +1,6 @@
 VPATH = ../src
 SRC = ../src
-CC ?= g++-16
+CC = g++-16
 
 main : main.o point2d.o bitmap.o
 	$(CC) -o main main.o point2d.o bitmap.o
@@ -15,5 +15,5 @@ bitmap.o : bitmap.cpp bitmap.hpp
 clean :
 	rm main.o point2d.o bitmap.o
 
-clean-all : 
+clean-all :
 	rm main.o point2d.o bitmap.o main
