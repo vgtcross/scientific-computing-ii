@@ -156,4 +156,3 @@ void Bitmap::Export(const char* path)
 
     std::cout << "File was created\n";
 }
-

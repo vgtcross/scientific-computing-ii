@@ -15,4 +15,3 @@ int main(){
     bitmap.Export("../run/Bitmap.bmp");
     return 0;
 }
-

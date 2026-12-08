@@ -22,3 +22,5 @@ bool operator==(point2d a, point2d b);
 double dot(point2d a, point2d b);
 double cross(point2d a, point2d b);
 point2d rotate90ccw(point2d a);
+double norm(point2d a);
+point2d unit(point2d a);

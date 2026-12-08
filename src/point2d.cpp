@@ -1,3 +1,4 @@
+#include <cmath>
 #include "point2d.hpp"
 
 point2d operator-(point2d a) {
@@ -58,4 +59,12 @@ double cross(point2d a, point2d b) {
 
 point2d rotate90ccw(point2d a) {
     return point2d{-a.y, a.x};
+}
+
+double norm(point2d a) {
+    return std::sqrt(a.x*a.x + a.y*a.y);
+}
+
+point2d unit(point2d a) {
+    return a / norm(a);
 }
