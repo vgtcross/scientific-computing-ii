@@ -2,6 +2,8 @@
 
 struct point2d {
     double x, y;
+
+    point2d(double x, double y);
 };
 
 point2d operator-(point2d a);

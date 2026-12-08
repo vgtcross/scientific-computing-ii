@@ -1,5 +1,11 @@
 #include <cmath>
 #include "point2d.hpp"
+#include "bitmap.hpp"
+
+point2d::point2d(double x, double y)
+    :   x(x), y(y)
+{
+}
 
 point2d operator-(point2d a) {
     return point2d{-a.x, -a.y};

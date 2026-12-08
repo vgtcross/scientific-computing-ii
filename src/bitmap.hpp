@@ -1,6 +1,7 @@
 // Inspiration from Aerideus (Youtube)
 
 #include <vector>
+#include "point2d.hpp"
 
 struct Color{
     double r, g, b;
@@ -22,7 +23,11 @@ class Bitmap{
         void SetBlack(int width, int height);
 
         void AddColor(int width, int height, const Color& color);
-
+        
+        void DrawLineAddColor(const point2d& point1, const point2d& point2, const Color& color);
+        
+        void DrawLineSetColor(const point2d& point1, const point2d& point2, const Color& color);
+        
         void Export(const char* path);
 
     private:

@@ -1,5 +1,6 @@
 // Inspiration from Aerideus (Youtube)
 
+#include "point2d.hpp"
 #include "bitmap.hpp"
 #include <iostream>
 #include <fstream>
@@ -38,12 +39,88 @@ void Bitmap::SetBlack(int width, int height)
     colors[height * this->width + width].b = 0.0;
 }
 
-void Bitmap::AddColor(int width, int height, const Color &color)
+void Bitmap::AddColor(int width, int height, const Color& color)
 { 
     colors[height * this->width + width].r += color.r;
     colors[height * this->width + width].g += color.g;
     colors[height * this->width + width].b += color.b;
 }
+
+void Bitmap::DrawLineSetColor(const point2d& point1, const point2d& point2, const Color& color)
+{
+    point2d cd1 = point2d(point1.x, point1.y);
+    point2d cd2 = point2d(point2.x, point2.y);
+
+    double dx = cd1.x - cd2.x;
+    double dy = cd1.y - cd2.y;
+
+    double k = dy / dx;
+    double inv_k = 1.0 / k;
+
+    if (-1 > k || k > 1){
+        if (cd1.y > cd2.y){
+            point2d temp = cd1;
+            cd1 = cd2;
+            cd2 = temp;
+        }
+        while (cd1.y <= cd2.y){
+            SetColor((int)cd1.x, (int)cd1.y, color);
+            cd1.y += 1;
+            cd1.x += inv_k;
+        }
+    } 
+    else{
+        if (cd1.x > cd2.x){
+            point2d temp = cd1;
+            cd1 = cd2;
+            cd2 = temp;
+        }
+        while (cd1.x <= cd2.x){
+            SetColor((int)cd1.x, (int)cd1.y, color);
+            cd1.x += 1;
+            cd1.y += k;
+        }   
+    }
+}
+
+void Bitmap::DrawLineAddColor(const point2d& point1, const point2d& point2, const Color& color)
+{
+    point2d cd1 = point2d(point1.x, point1.y);
+    point2d cd2 = point2d(point2.x, point2.y);
+
+    double dx = cd1.x - cd2.x;
+    double dy = cd1.y - cd2.y;
+
+    double k = dy / dx;
+    double inv_k = 1.0 / k;
+
+    if (-1 > k || k > 1){
+        if (cd1.y > cd2.y){
+            point2d temp = cd1;
+            cd1 = cd2;
+            cd2 = temp;
+        }
+        while (cd1.y <= cd2.y){
+            AddColor((int)cd1.x, (int)cd1.y, color);
+            cd1.y += 1;
+            cd1.x += inv_k;
+        }
+    } 
+    else{
+        if (cd1.x > cd2.x){
+            point2d temp = cd1;
+            cd1 = cd2;
+            cd2 = temp;
+        }
+        while (cd1.x <= cd2.x){
+            AddColor((int)cd1.x, (int)cd1.y, color);
+            cd1.x += 1;
+            cd1.y += k;
+        }   
+    }
+}
+
+
 
 void Bitmap::Export(const char* path)
 {
