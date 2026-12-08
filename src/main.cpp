@@ -6,8 +6,8 @@ int main(){
     
     Bitmap bitmap(width, height);
 
-    for (int y; y < height; y++){
-        for (int x; x < width; x++){
+    for (int y = 0; y < height; y++){
+        for (int x = 0; x < width; x++){
             bitmap.SetColor(x, y, Color((double)x / (double)width, 1.0 - ((double)x / (double)width), (double)y / (double)height));
         }
     }

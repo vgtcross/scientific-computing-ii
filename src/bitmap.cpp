@@ -5,7 +5,7 @@
 #include <fstream>
 
 Color::Color()
-    : r(0), g(160), b(0)
+    : r(0), g(0), b(0)
 {
 }
 
