@@ -1,4 +1,3 @@
-
 #include "bitmap.hpp"
 
 int main(){
@@ -13,7 +12,7 @@ int main(){
         }
     }
 
-    bitmap.Export("Bitmap.bmp");
+    bitmap.Export("../run/Bitmap.bmp");
     return 0;
 }
 
