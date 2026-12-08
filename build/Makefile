@@ -12,7 +12,7 @@ bitmap.o : bitmap.cpp bitmap.hpp
 	g++-16 -std=c++26 -c $(SRC)/bitmap.cpp
 
 clean :
-	rm main.o point2d.o
+	rm main.o point2d.o bitmap.o
 
 clean-all : 
 	rm main.o point2d.o bitmap.o main
