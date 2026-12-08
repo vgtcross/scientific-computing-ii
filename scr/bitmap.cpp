@@ -5,7 +5,7 @@
 #include <fstream>
 
 Color::Color()
-    : r(0), g(0), b(0)
+    : r(0), g(160), b(0)
 {
 }
 
@@ -41,7 +41,7 @@ void Bitmap::Export(const char* path)
         return;
     }
 
-    char padding[3] = { 0, 0, 0 }; // max paddind size 3
+    char padding[3] = { 0, 0, 0 }; // max padding size 3
     const int padding_size = ((4 - (width * 3) % 4) % 4); // rows byte count has to be divisable by 4 
     
     // File things, sizes in bytes
@@ -73,7 +73,6 @@ void Bitmap::Export(const char* path)
     file_header[12] = 0;
     file_header[13] = 0;    
     
-
     char information_header[information_header_size];
 
     // Header size
@@ -141,8 +140,8 @@ void Bitmap::Export(const char* path)
     file.write(file_header, file_header_size);
     file.write(information_header, information_header_size);
 
-    for (int y; y < height; y++){
-        for (int x; x < width; x++){
+    for (int y = 0; y < height; y++){
+        for (int x = 0; x < width; x++){
             Color color = GetColor(x, y);
             char r = static_cast<char>(color.r * 255.0);
             char g = static_cast<char>(color.g * 255.0);
