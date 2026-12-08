@@ -31,6 +31,20 @@ void Bitmap::SetColor(int width, int height, const Color& color)
     colors[height * this->width + width].b = color.b;
 }
 
+void Bitmap::SetBlack(int width, int height)
+{ 
+    colors[height * this->width + width].r = 0.0;
+    colors[height * this->width + width].g = 0.0;
+    colors[height * this->width + width].b = 0.0;
+}
+
+void Bitmap::AddColor(int width, int height, const Color &color)
+{ 
+    colors[height * this->width + width].r += color.r;
+    colors[height * this->width + width].g += color.g;
+    colors[height * this->width + width].b += color.b;
+}
+
 void Bitmap::Export(const char* path)
 {
     std::ofstream file;

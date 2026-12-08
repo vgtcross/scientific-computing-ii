@@ -19,6 +19,10 @@ class Bitmap{
         
         void SetColor(int width, int height, const Color& color);
 
+        void SetBlack(int width, int height);
+
+        void AddColor(int width, int height, const Color& color);
+
         void Export(const char* path);
 
     private:
