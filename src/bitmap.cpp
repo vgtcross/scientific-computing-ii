@@ -64,7 +64,9 @@ void Bitmap::DrawLineSetColor(const point2d& point1, const point2d& point2, cons
             cd2 = temp;
         }
         while (cd1.y <= cd2.y){
-            SetColor((int)cd1.x, (int)cd1.y, color);
+            if (cd1.y >= 0 && cd1.y <= height && cd1.x >= 0 && cd1.x <= width){
+                SetColor((int)cd1.x, (int)cd1.y, color);
+            }
             cd1.y += 1;
             cd1.x += inv_k;
         }
@@ -76,7 +78,9 @@ void Bitmap::DrawLineSetColor(const point2d& point1, const point2d& point2, cons
             cd2 = temp;
         }
         while (cd1.x <= cd2.x){
-            SetColor((int)cd1.x, (int)cd1.y, color);
+            if (cd1.y >= 0 && cd1.y <= height && cd1.x >= 0 && cd1.x <= width){
+                SetColor((int)cd1.x, (int)cd1.y, color);
+            }
             cd1.x += 1;
             cd1.y += k;
         }   
@@ -101,7 +105,9 @@ void Bitmap::DrawLineAddColor(const point2d& point1, const point2d& point2, cons
             cd2 = temp;
         }
         while (cd1.y <= cd2.y){
-            AddColor((int)cd1.x, (int)cd1.y, color);
+            if (cd1.y >= 0 && cd1.y <= height && cd1.x >= 0 && cd1.x <= width){
+                AddColor((int)cd1.x, (int)cd1.y, color);
+            }
             cd1.y += 1;
             cd1.x += inv_k;
         }
@@ -113,7 +119,9 @@ void Bitmap::DrawLineAddColor(const point2d& point1, const point2d& point2, cons
             cd2 = temp;
         }
         while (cd1.x <= cd2.x){
-            AddColor((int)cd1.x, (int)cd1.y, color);
+            if (cd1.y >= 0 && cd1.y <= height && cd1.x >= 0 && cd1.x <= width){
+                AddColor((int)cd1.x, (int)cd1.y, color);
+            }
             cd1.x += 1;
             cd1.y += k;
         }   
