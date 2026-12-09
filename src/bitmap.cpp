@@ -143,6 +143,8 @@ void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
 
     point2d arc_vector = arc.end - arc.start;
     
+    std::cout << arc.start.x << ' ' << arc.start.y << ' ' << arc.end.x << ' ' << arc.end.y << ' ' << arc.center.x << ' ' << arc.center.y << ' ' << arc.radius << '\n';
+    
     while ( y <= x ){
         double flipping_x = x;
         double flipping_y = y;
@@ -198,8 +200,8 @@ void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
             SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
         }
         y += 1;
-        double d = std::sqrt( (x + 1.0 / 2.0) * (x + 1.0 / 2.0) + y * y);
-        if (d > arc.radius){
+        double d = (x + 1.0 / 2.0) * (x + 1.0 / 2.0) + y * y;
+        if (d > arc.radius*arc.radius){
             x -= 1;
         }
     }
@@ -210,7 +212,7 @@ void Bitmap::DrawArcAddColor(const circular_arc& arc, const Color& color){
     double y = 0.0;
 
     point2d arc_vector = arc.end - arc.start;
-    
+        
     while ( y <= x ){
         double flipping_x = x;
         double flipping_y = y;
@@ -266,8 +268,8 @@ void Bitmap::DrawArcAddColor(const circular_arc& arc, const Color& color){
             AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
         }
         y += 1;
-        double d = std::sqrt( (x + 1.0 / 2.0) * (x + 1.0 / 2.0) + y * y);
-        if (d > arc.radius){
+        double d = (x + 1.0 / 2.0) * (x + 1.0 / 2.0) + y * y;
+        if (d > arc.radius*arc.radius){
             x -= 1;
         }
     }

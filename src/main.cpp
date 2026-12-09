@@ -19,7 +19,7 @@ int main(){
     point2d cd1 = point2d(1, 1);
     point2d cd2 = point2d(50, 80);
     
-    std::ifstream fin("test-geometry.txt");
+    std::ifstream fin("../run/test-geometry.txt");
     double temp;
     fin >> temp >> temp;
     
@@ -33,6 +33,7 @@ int main(){
         } else if (geometry == "arc") {
             double x1, y1, x2, y2, d;
             fin >> x1 >> y1 >> x2 >> y2 >> d;
+            
             bitmap.DrawArcSetColor(circular_arc{x1, y1, x2, y2, d}, Color(0.0, 0.0, 0.0));
         } else {
             std::cout << "geometry doesn't work :(\n";

@@ -4,14 +4,14 @@
 #include "geometry.hpp"
 
 circular_arc::circular_arc(double x1, double y1, double x2, double y2, double d) : start(point2d(x1, y1)), end(point2d(x2, y2)) {
-    // start = point2d(x1, y1);
-    // end = point2d(x2, y2);
-    // if (d < 0) {
-        // std::swap(start, end);
-        // d = -d;
-    // }
-    // radius = d / 2 + square_norm(end - start) / (8 * d);
-    // center = (start + end) / 2 - (radius - d) * rotate90ccw(end - start);
+    start = point2d(x1, y1);
+    end = point2d(x2, y2);
+    if (d < 0) {
+        std::swap(start, end);
+        d = -d;
+    }
+    radius = d / 2 + square_norm(end - start) / (8 * d);
+    center = (start + end) / 2 - (radius - d) * rotate90ccw(end - start);
 }
 
 /*
