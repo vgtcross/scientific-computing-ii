@@ -25,7 +25,11 @@ class Bitmap{
         void AddColor(int width, int height, const Color& color);
         
         void DrawLineAddColor(const point2d& point1, const point2d& point2, const Color& color);
-        
+
+        void DrawLineAddColor(const line_segment& line, const Color& color);
+
+        void DrawLineAddColor(const line_segment& line, const Color& color);
+
         void DrawLineSetColor(const point2d& point1, const point2d& point2, const Color& color);
         
         void DrawArcAddColor(const circular_arc& arc, const Color& color);
