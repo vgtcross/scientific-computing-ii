@@ -71,7 +71,7 @@ double square_norm(point2d a) {
 }
 
 double norm(point2d a) {
-    return std::sqrt(norm(a));
+    return std::sqrt(square_norm(a));
 }
 
 point2d unit(point2d a) {

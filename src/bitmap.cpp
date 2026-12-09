@@ -5,6 +5,7 @@
 #include <iostream>
 #include <fstream>
 #include <cmath>
+#include <array>
 
 Color::Color()
     : r(0), g(0), b(0)
@@ -140,68 +141,29 @@ void Bitmap::DrawLineAddColor(const line_segment& line, const Color& color) {
 void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
     double x = arc.radius;
     double y = 0.0;
-
+    
     point2d arc_vector = arc.end - arc.start;
     
     std::cout << arc.start.x << ' ' << arc.start.y << ' ' << arc.end.x << ' ' << arc.end.y << ' ' << arc.center.x << ' ' << arc.center.y << ' ' << arc.radius << '\n';
     
-    while ( y <= x ){
-        double flipping_x = x;
-        double flipping_y = y;
-        point2d point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
+    while (y <= x){
+        std::array<point2d, 8> reflections = {
+            point2d(x,  y),  point2d(y,  x),
+            point2d(x, -y),  point2d(y, -x),
+            point2d(-x, y),  point2d(-y, x),
+            point2d(-x, -y), point2d(-y, -x)
+        };
+        
+        for (auto& reflection : reflections) {
+            point2d point_vector = reflection + arc.center;
+            if (cross(point_vector - arc.start, arc_vector) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
+                SetColor((int)(point_vector.x), (int)(point_vector.y), color);
+            }
         }
-
-        flipping_x = y;
-        flipping_y = x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-        flipping_x = -y;
-        flipping_y = x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = -x;
-        flipping_y = y;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = -x;
-        flipping_y = -y;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = -y;
-        flipping_y = -x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-        flipping_x = y;
-        flipping_y = -x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = x;
-        flipping_y = -y;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            SetColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
+        
         y += 1;
         double d = (x + 1.0 / 2.0) * (x + 1.0 / 2.0) + y * y;
-        if (d > arc.radius*arc.radius){
+        if (d > arc.radius*arc.radius) {
             x -= 1;
         }
     }
@@ -213,63 +175,25 @@ void Bitmap::DrawArcAddColor(const circular_arc& arc, const Color& color){
 
     point2d arc_vector = arc.end - arc.start;
         
-    while ( y <= x ){
-        double flipping_x = x;
-        double flipping_y = y;
-        point2d point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
+    while (y <= x){
+        
+        std::array<point2d, 8> reflections = {
+            point2d(x,  y),  point2d(y,  x),
+            point2d(x, -y),  point2d(y, -x),
+            point2d(-x, y),  point2d(-y, x),
+            point2d(-x, -y), point2d(-y, -x)
+        };
+        
+        for (auto& reflection : reflections) {
+            point2d point_vector = reflection + arc.center;
+            if (cross(point_vector - arc.start, arc_vector) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
+                AddColor((int)(point_vector.x), (int)(point_vector.y), color);
+            }
         }
-
-        flipping_x = y;
-        flipping_y = x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-        flipping_x = -y;
-        flipping_y = x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = -x;
-        flipping_y = y;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = -x;
-        flipping_y = -y;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = -y;
-        flipping_y = -x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-        flipping_x = y;
-        flipping_y = -x;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
-
-        flipping_x = x;
-        flipping_y = -y;
-        point_vector = point2d(flipping_x, flipping_y) + arc.center;
-        if (cross(arc_vector, point_vector - arc.start) >= 0 && point_vector.y >= 0 && point_vector.y <= height && point_vector.x >= 0 && point_vector.x <= width){
-            AddColor((int)(x + arc.center.x), (int)(y + arc.center.y), color);
-        }
+        
         y += 1;
         double d = (x + 1.0 / 2.0) * (x + 1.0 / 2.0) + y * y;
-        if (d > arc.radius*arc.radius){
+        if (d > arc.radius*arc.radius) {
             x -= 1;
         }
     }
