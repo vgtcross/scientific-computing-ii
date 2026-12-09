@@ -88,6 +88,10 @@ void Bitmap::DrawLineSetColor(const point2d& point1, const point2d& point2, cons
     }
 }
 
+void Bitmap::DrawLineSetColor(const line_segment& line, const Color& color) {
+    DrawLineSetColor(line.start, line.end, color);
+}
+
 void Bitmap::DrawLineAddColor(const point2d& point1, const point2d& point2, const Color& color)
 {
     point2d cd1 = point2d(point1.x, point1.y);
@@ -129,6 +133,9 @@ void Bitmap::DrawLineAddColor(const point2d& point1, const point2d& point2, cons
     }
 }
 
+void Bitmap::DrawLineSetColor(const line_segment& line, const Color& color) {
+    DrawLineSetColor(line.start, line.end, color);
+}
         
 void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
     double x = arc.radius;
@@ -136,7 +143,7 @@ void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
 
     point2d arc_vector = arc.end - arc.start;
     
-    while ( y >= x ){
+    while ( y <= x ){
         double flipping_x = x;
         double flipping_y = y;
         point2d point_vector = point2d(flipping_x, flipping_y) + arc.center;
@@ -198,13 +205,17 @@ void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
     }
 }
 
+void Bitmap::DrawLineAddColor(const line_segment& line, const Color& color) {
+    DrawLineAddColor(line.start, line.end, color);
+}
+
 void Bitmap::DrawArcAddColor(const circular_arc& arc, const Color& color){
     double x = arc.radius;
     double y = 0.0;
 
     point2d arc_vector = arc.end - arc.start;
     
-    while ( y >= x ){
+    while ( y <= x ){
         double flipping_x = x;
         double flipping_y = y;
         point2d point_vector = point2d(flipping_x, flipping_y) + arc.center;
