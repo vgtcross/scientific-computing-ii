@@ -3,6 +3,7 @@
 struct point2d {
     double x, y;
 
+    point2d();
     point2d(double x, double y);
 };
 

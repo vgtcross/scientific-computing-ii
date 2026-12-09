@@ -9,9 +9,9 @@ main.o : main.cpp
 	$(CC) -std=c++26 -c $(SRC)/main.cpp
 point2d.o : point2d.cpp point2d.hpp
 	$(CC) -std=c++26 -c $(SRC)/point2d.cpp
-bitmap.o : bitmap.cpp bitmap.hpp
+bitmap.o : bitmap.cpp bitmap.hpp geometry.hpp
 	$(CC) -std=c++26 -c $(SRC)/bitmap.cpp
-geometry.o :
+geometry.o : geometry.cpp geometry.hpp point2d.hpp
 	$(CC) -std=c++26 -c $(SRC)/geometry.cpp
 
 clean :

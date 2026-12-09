@@ -133,8 +133,8 @@ void Bitmap::DrawLineAddColor(const point2d& point1, const point2d& point2, cons
     }
 }
 
-void Bitmap::DrawLineSetColor(const line_segment& line, const Color& color) {
-    DrawLineSetColor(line.start, line.end, color);
+void Bitmap::DrawLineAddColor(const line_segment& line, const Color& color) {
+    DrawLineAddColor(line.start, line.end, color);
 }
         
 void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
@@ -203,10 +203,6 @@ void Bitmap::DrawArcSetColor(const circular_arc& arc, const Color& color){
             x -= 1;
         }
     }
-}
-
-void Bitmap::DrawLineAddColor(const line_segment& line, const Color& color) {
-    DrawLineAddColor(line.start, line.end, color);
 }
 
 void Bitmap::DrawArcAddColor(const circular_arc& arc, const Color& color){
