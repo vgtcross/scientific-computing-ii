@@ -2,6 +2,13 @@
 
 #include "point2d.hpp"
 
+struct LineSegment {
+    Point2d start, end;
+
+    LineSegment();
+    LineSegment(Point2d start, Point2d end);
+};
+
 struct Ray {
     // represents the set of points {start + t * direction : t >= 0}
     // (direction is a unit vector)
@@ -24,20 +31,14 @@ struct Ray {
     Point2d mirrorDirectionOverTangentVector(Point2d& normalizedTangentVector);
 };
 
-double reflectionCoefficient(Substance& from, Substance& to, Ray& ray, Point2d& normalizedNormalVector);
-
 struct Substance {
     double opticalDensity;
-    double refractionParameter1;
-    double refractionParameter2;
-    double refractionParameter3;
+
+    Substance();
+    Substance(double opticalDensity);
 };
 
-struct LineSegment {
-    Point2d start, end;
-};
-
-double reflectionCoefficient(Substance& from, Substance& to, Ray ray, Point2d normalizedNormalVector);
+double reflectionCoefficient(Substance& from, Substance& to, Ray& ray, Point2d& normalizedNormalVector);
 
 struct CircularArc {
     // endpoint, endpoint, center

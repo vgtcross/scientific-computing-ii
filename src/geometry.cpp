@@ -3,6 +3,14 @@
 #include "Point2d.hpp"
 #include "geometry.hpp"
 
+LineSegment::LineSegment()
+{
+}
+
+LineSegment::LineSegment(Point2d start, Point2d end)
+    : start(start), end(end)
+{
+}
 
 Ray::Ray()
 {
@@ -34,12 +42,21 @@ Point2d Ray::mirrorDirectionOverTangentVector(Point2d& normalizedTangentVector) 
     return -(direction - (2 * dot(direction, normalizedTangentVector)) * normalizedTangentVector);
 }
 
+Substance::Substance()
+{
+}
+
+Substance::Substance(double opticalDensity)
+    : opticalDensity(opticalDensity)
+{
+}
+
 double reflectionCoefficient(Substance& from, Substance& to, Ray& ray, Point2d& normalizedNormalVector) {
     // Schlick approximation (wavelenght dependency to be implemented)
     double R_0 = std::pow((from.opticalDensity - to.opticalDensity) / (from.opticalDensity + to.opticalDensity), 2);
     double cosTheta = dot(ray.direction, normalizedNormalVector);
     return R_0 + (1 - R_0) * std::pow(1 - cosTheta, 5);
-};
+}
 
 CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d) : start(Point2d(x1, y1)), end(Point2d(x2, y2)) {
     start = Point2d(x1, y1);

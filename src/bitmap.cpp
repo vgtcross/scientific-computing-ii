@@ -29,7 +29,7 @@ Color Bitmap::getColor(int width, int height)
 
 Color Bitmap::getColor(Point2d point)
 {
-    getColor((int)point.x, (int)point.y);
+    return getColor((int)point.x, (int)point.y);
 }
 
 void Bitmap::setColor(int width, int height, const Color& color)
