@@ -1,11 +1,12 @@
 // Inspiration from Aerideus (Youtube)
 
-#include "Point2d.hpp"
-#include "bitmap.hpp"
 #include <iostream>
 #include <fstream>
 #include <cmath>
 #include <array>
+#include "point2d.hpp"
+#include "bitmap.hpp"
+#include "geometry.hpp"
 
 Color::Color()
     : r(0), g(0), b(0)

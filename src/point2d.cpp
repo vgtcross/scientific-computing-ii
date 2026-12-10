@@ -1,5 +1,5 @@
 #include <cmath>
-#include "Point2d.hpp"
+#include "point2d.hpp"
 
 Point2d::Point2d() {}
 
@@ -74,6 +74,6 @@ double norm(Point2d a) {
     return std::sqrt(squareNorm(a));
 }
 
-Point2d unit(Point2d a) {
+Point2d normalize(Point2d a) {
     return a / norm(a);
 }

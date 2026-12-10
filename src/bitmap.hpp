@@ -2,7 +2,7 @@
 #pragma once
 
 #include <vector>
-#include "geometry.hpp" 
+#include "geometry.hpp"
 
 struct Color{
     double r, g, b;

@@ -13,8 +13,7 @@ struct Ray {
     // represents the set of points {start + t * direction : t >= 0}
     // (direction is a unit vector)
     Point2d start, direction;
-    double wavelenght;
-    double intensity;
+    double wavelength, intensity;
     int colissions;
 
     Ray();
@@ -22,15 +21,15 @@ struct Ray {
     Ray(Point2d start, Point2d direction, double wavelenght, double intensity);
     
     Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int colissions);
-
-    Point2d target(double t);
-
-    LineSegment lineToTarget(double t);
-
-    Point2d mirrorDirectionOverNormalVector(Point2d& normalizedNormalVector);
-
-    Point2d mirrorDirectionOverTangentVector(Point2d& normalizedTangentVector);
 };
+
+Point2d target(const Ray& ray, double t);
+
+LineSegment lineToTarget(const Ray& ray, double t);
+
+Point2d mirrorDirectionOverNormalVector(const Ray& ray, const Point2d& normalizedNormalVector);
+
+Point2d mirrorDirectionOverTangentVector(const Ray& ray, const Point2d& normalizedTangentVector);
 
 struct Substance {
     double opticalDensity;
@@ -39,7 +38,7 @@ struct Substance {
     Substance(double opticalDensity);
 };
 
-double reflectionCoefficient(Substance& from, Substance& to, Ray& ray, Point2d& normalizedNormalVector);
+double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector);
 
 struct CircularArc {
     // endpoint, endpoint, center
@@ -50,6 +49,6 @@ struct CircularArc {
     CircularArc(double x1, double y1, double x2, double y2, double d);
 };
 
-double intersect(Ray r, LineSegment l);
+double intersect(const Ray& r, const LineSegment& l);
 
-double intersect(Ray r, CircularArc c);
+double intersect(const Ray& r, const CircularArc& c);

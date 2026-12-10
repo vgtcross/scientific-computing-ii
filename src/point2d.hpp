@@ -28,4 +28,4 @@ double cross(Point2d a, Point2d b);
 Point2d rotate90ccw(Point2d a);
 double squareNorm(Point2d a);
 double norm(Point2d a);
-Point2d unit(Point2d a);
+Point2d normalize(Point2d a);
