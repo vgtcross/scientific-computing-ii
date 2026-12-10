@@ -5,19 +5,20 @@
 #include <iostream>
 
 int main(){
-    const int width = 120;
-    const int height = 100;
+    const int width = 1200;
+    const int height = 960;
     
     Bitmap bitmap(width, height);
 
     for (int y = 0; y < height; y++){
         for (int x = 0; x < width; x++){
-            bitmap.SetColor(x, y, Color((double)x / (double)width, 1.0 - ((double)x / (double)width), (double)y / (double)height));
+            // bitmap.setColor(x, y, Color((double)x / (double)width, 1.0 - ((double)x / (double)width), (double)y / (double)height));
+            bitmap.setColor(x, y, Color(0.2 + 0.8 * x / width, double(y) / height, 1.0 - 0.8 * x / width));
         }
     }
     
-    point2d cd1 = point2d(1, 1);
-    point2d cd2 = point2d(50, 80);
+    Point2d cd1 = Point2d(1, 1);
+    Point2d cd2 = Point2d(50, 80);
     
     std::ifstream fin("../run/test-geometry.txt");
     double temp;
@@ -29,20 +30,20 @@ int main(){
             double x1, y1, x2, y2;
             fin >> x1 >> y1 >> x2 >> y2;
             
-            bitmap.DrawLineSetColor(point2d{x1, y1}, point2d{x2, y2}, Color(0.0, 0.0, 0.0));
+            bitmap.drawLineSetColor(Point2d{x1, y1}, Point2d{x2, y2}, Color(0.0, 0.0, 0.0));
         } else if (geometry == "arc") {
             double x1, y1, x2, y2, d;
             fin >> x1 >> y1 >> x2 >> y2 >> d;
             
-            bitmap.DrawArcSetColor(circular_arc{x1, y1, x2, y2, d}, Color(0.0, 0.0, 0.0));
+            bitmap.drawArcSetColor(CircularArc{x1, y1, x2, y2, d}, Color(0.0, 0.0, 0.0));
         } else {
-            std::cout << "geometry doesn't work :(\n";
+            std::cerr << "Geometry doesn't work :3 (miau) \n";
             return 0;
         }
     }
     
     // bitmap.DrawLineSetColor(cd1, cd2, Color(0.0, 0.0, 0.0));
 
-    bitmap.Export("../run/Bitmap-hieno.bmp");
+    bitmap.save("../run/Bitmap.bmp");
     return 0;
 }

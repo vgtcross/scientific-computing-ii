@@ -2,25 +2,52 @@
 
 #include "point2d.hpp"
 
-struct line_segment {
-    point2d start, end;
+struct Ray {
+    // represents the set of points {start + t * direction : t >= 0}
+    // (direction is a unit vector)
+    Point2d start, direction;
+    double intensity;
+    int colissions;
+
+    Ray();
+
+    Ray(Point2d start, Point2d direction, double intensity);
+    
+    Ray(Point2d start, Point2d direction, double intensity, int colissions);
+
+    Point2d target(double t);
+
+    LineSegment lineToTarget(double t);
+
+    Point2d mirrorDirectionOverNormalVector(Point2d& normalizedNormalVector);
+
+    Point2d mirrorDirectionOverTangentVector(Point2d& normalizedTangentVector);
 };
 
-struct circular_arc {
+double reflectionCoefficient(Substance& from, Substance& to, Ray& ray, Point2d& normalizedNormalVector);
+
+struct Substance {
+    double opticalDensity;
+    double refractionParameter1;
+    double refractionParameter2;
+    double refractionParameter3;
+};
+
+struct LineSegment {
+    Point2d start, end;
+};
+
+double reflectionCoefficient(Substance& from, Substance& to, Ray ray, Point2d normalizedNormalVector);
+
+struct CircularArc {
     // endpoint, endpoint, center
-    point2d start, end, center;
+    Point2d start, end, center;
     double radius;
     
     // explanation todo
-    circular_arc(double x1, double y1, double x2, double y2, double d);
+    CircularArc(double x1, double y1, double x2, double y2, double d);
 };
 
-struct ray {
-    // represents the set of points {start + t*direction : t >= 0}
-    // (direction should be a unit vector)
-    point2d start, direction;
-};
+double intersect(Ray r, LineSegment l);
 
-double intersect(ray r, line_segment l);
-
-double intersect(ray r, circular_arc c);
+double intersect(Ray r, CircularArc c);

@@ -1,16 +1,54 @@
 #include <algorithm>
 #include <cmath>
-#include "point2d.hpp"
+#include "Point2d.hpp"
 #include "geometry.hpp"
 
-circular_arc::circular_arc(double x1, double y1, double x2, double y2, double d) : start(point2d(x1, y1)), end(point2d(x2, y2)) {
-    start = point2d(x1, y1);
-    end = point2d(x2, y2);
+
+Ray::Ray()
+{
+}
+
+Ray::Ray(Point2d start, Point2d direction, double intensity) 
+    : start(start), direction(direction), intensity(intensity), colissions(0)
+{
+}
+
+Ray::Ray(Point2d start, Point2d direction, double intensity, int colissions) 
+    : start(start), direction(direction), intensity(intensity), colissions(colissions)
+{
+}
+
+Point2d Ray::target(double t) {
+    return start + t * direction;
+}
+
+LineSegment Ray::lineToTarget(double t) {
+    return LineSegment(start, target(t));
+}
+
+Point2d Ray::mirrorDirectionOverNormalVector(Point2d& normalizedNormalVector) {
+    return direction - (2 * dot(direction, normalizedNormalVector)) * normalizedNormalVector;
+}
+
+Point2d Ray::mirrorDirectionOverTangentVector(Point2d& normalizedTangentVector) {
+    return -(direction - (2 * dot(direction, normalizedTangentVector)) * normalizedTangentVector);
+}
+
+double reflectionCoefficient(Substance& from, Substance& to, Ray& ray, Point2d& normalizedNormalVector) {
+    // Schlick approximation (wavelenght dependency to be implemented)
+    double R_0 = std::pow((from.opticalDensity - to.opticalDensity) / (from.opticalDensity + to.opticalDensity), 2);
+    double cosTheta = dot(ray.direction, normalizedNormalVector);
+    return R_0 + (1 - R_0) * std::pow(1 - cosTheta, 5);
+};
+
+CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d) : start(Point2d(x1, y1)), end(Point2d(x2, y2)) {
+    start = Point2d(x1, y1);
+    end = Point2d(x2, y2);
     if (d < 0) {
         std::swap(start, end);
         d = -d;
     }
-    radius = d / 2 + square_norm(end - start) / (8 * d);
+    radius = d / 2 + squareNorm(end - start) / (8 * d);
     center = (start + end) / 2 + (radius - d) * rotate90ccw(end - start) / norm(end - start);
 }
 
@@ -19,7 +57,7 @@ circular_arc::circular_arc(double x1, double y1, double x2, double y2, double d)
     r.start + t*r.direction intersects the line segment l.
     If no such t exists, returns -1.
 */
-double intersect(ray r, line_segment l) {
+double intersect(Ray r, LineSegment l) {
     double det = cross(r.direction, l.end - l.start);
     double t_r = cross(l.start - r.start, l.end - l.start) / det;
     double t_l = cross(l.start - r.start, r.direction) / det;
@@ -35,10 +73,10 @@ double intersect(ray r, line_segment l) {
     r.start + t*r.direction intersects the circular arc.
     If no such t exists, returns -1.
 */
-double intersect(ray r, circular_arc arc) {
-    double a = square_norm(r.direction);
+double intersect(Ray r, CircularArc arc) {
+    double a = 1;
     double b = 2 * dot(r.direction, r.start - arc.center);
-    double c = square_norm(r.start - arc.center) - arc.radius*arc.radius;
+    double c = squareNorm(r.start - arc.center) - arc.radius*arc.radius;
     
     if (b*b < 4*a*c)
         return -1;

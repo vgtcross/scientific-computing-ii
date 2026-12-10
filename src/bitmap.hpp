@@ -17,27 +17,33 @@ class Bitmap{
 
         Bitmap(int width, int height);
 
-        Color GetColor(int width, int height);
-        
-        void SetColor(int width, int height, const Color& color);
+        Color getColor(int width, int height);
 
-        void SetBlack(int width, int height);
-
-        void AddColor(int width, int height, const Color& color);
+        Color getColor(Point2d point);
         
-        void DrawLineAddColor(const point2d& point1, const point2d& point2, const Color& color);
-
-        void DrawLineAddColor(const line_segment& line, const Color& color);
-
-        void DrawLineSetColor(const point2d& point1, const point2d& point2, const Color& color);
+        void setColor(int width, int height, const Color& color);
         
-        void DrawLineSetColor(const line_segment& line, const Color& color);
-        
-        void DrawArcAddColor(const circular_arc& arc, const Color& color);
-        
-        void DrawArcSetColor(const circular_arc& arc, const Color& color);
+        void setColor(Point2d point, const Color& color);
 
-        void Export(const char* path);
+        void setBlack(int width, int height);
+
+        void addColor(int width, int height, const Color& color);
+        
+        void addColor(Point2d point, const Color& color);
+        
+        void drawLineAddColor(const Point2d& point1, const Point2d& point2, const Color& color);
+
+        void drawLineAddColor(const LineSegment& line, const Color& color);
+
+        void drawLineSetColor(const Point2d& point1, const Point2d& point2, const Color& color);
+        
+        void drawLineSetColor(const LineSegment& line, const Color& color);
+        
+        void drawArcAddColor(const CircularArc& arc, const Color& color);
+        
+        void drawArcSetColor(const CircularArc& arc, const Color& color);
+
+        void save(const char* path);
 
     private:
         std::vector<Color> colors;

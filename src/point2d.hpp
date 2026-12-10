@@ -1,30 +1,31 @@
 #pragma once
 
-struct point2d {
+struct Point2d {
     double x, y;
 
-    point2d();
-    point2d(double x, double y);
+    Point2d();
+    
+    Point2d(double x, double y);
 };
 
-point2d operator-(point2d a);
+Point2d operator-(Point2d a);
     
-point2d operator+(point2d a, point2d b);
-point2d operator-(point2d a, point2d b);
-point2d operator*(point2d a, double r);
-point2d operator*(double r, point2d a);
-point2d operator/(point2d a, double r);
+Point2d operator+(Point2d a, Point2d b);
+Point2d operator-(Point2d a, Point2d b);
+Point2d operator*(Point2d a, double r);
+Point2d operator*(double r, Point2d a);
+Point2d operator/(Point2d a, double r);
 
-point2d operator+=(point2d &a, point2d b);
-point2d operator-=(point2d &a, point2d b);
-point2d operator*=(point2d &a, double r);
-point2d operator/=(point2d &a, double r);
+Point2d operator+=(Point2d &a, Point2d b);
+Point2d operator-=(Point2d &a, Point2d b);
+Point2d operator*=(Point2d &a, double r);
+Point2d operator/=(Point2d &a, double r);
 
-bool operator==(point2d a, point2d b);
+bool operator==(Point2d a, Point2d b);
 
-double dot(point2d a, point2d b);
-double cross(point2d a, point2d b);
-point2d rotate90ccw(point2d a);
-double square_norm(point2d a);
-double norm(point2d a);
-point2d unit(point2d a);
+double dot(Point2d a, Point2d b);
+double cross(Point2d a, Point2d b);
+Point2d rotate90ccw(Point2d a);
+double squareNorm(Point2d a);
+double norm(Point2d a);
+Point2d unit(Point2d a);
