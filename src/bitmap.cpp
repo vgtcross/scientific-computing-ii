@@ -22,8 +22,7 @@ Color::Color(double r, double g ,double b)
 // Retrieved 2026-12-10, License - CC BY-SA 4.0
 
 Color waveLengthToRGB(double Wavelength) {
-    double Gamma = 0.80;
-    double IntensityMax = 255;
+    const double gamma = 0.80;
     
     double red, green, blue;
 
@@ -57,7 +56,7 @@ Color waveLengthToRGB(double Wavelength) {
         blue = 0.0;
     }
 
-    // Let the intensity fall off near the vision limits
+    // intensity_factor to adjust values near the vision limits
 
     double intensity_factor;
 
@@ -72,10 +71,10 @@ Color waveLengthToRGB(double Wavelength) {
     }
 
     Color color(
-        red == 0.0 ? 0 : (int)std::pow(red * intensity_factor, Gamma),
-        green == 0.0 ? 0 : (int)std::pow(green * intensity_factor, Gamma),
-        blue == 0.0 ? 0 : (int)std::pow(blue * intensity_factor, Gamma),
-    )
+        red == 0.0 ? 0 : (int)std::pow(red * intensity_factor, gamma),
+        green == 0.0 ? 0 : (int)std::pow(green * intensity_factor, gamma),
+        blue == 0.0 ? 0 : (int)std::pow(blue * intensity_factor, gamma)
+    );
 
     return color;
 }
