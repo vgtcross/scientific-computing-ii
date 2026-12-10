@@ -16,12 +16,12 @@ Ray::Ray()
 {
 }
 
-Ray::Ray(Point2d start, Point2d direction, double intensity) 
+Ray::Ray(Point2d start, Point2d direction, double wavelenght, double intensity) 
     : start(start), direction(direction), intensity(intensity), colissions(0)
 {
 }
 
-Ray::Ray(Point2d start, Point2d direction, double intensity, int colissions) 
+Ray::Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int colissions) 
     : start(start), direction(direction), intensity(intensity), colissions(colissions)
 {
 }

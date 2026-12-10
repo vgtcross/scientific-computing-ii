@@ -17,6 +17,70 @@ Color::Color(double r, double g ,double b)
 {
 }
 
+// Source - https://stackoverflow.com/a/14917481
+// Posted by Tarcísio G. Rodrigues, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-10, License - CC BY-SA 4.0
+
+Color waveLengthToRGB(double Wavelength) {
+    double Gamma = 0.80;
+    double IntensityMax = 255;
+    
+    double red, green, blue;
+
+    if((Wavelength >= 380) && (Wavelength < 440)) {
+        red = -(Wavelength - 440) / (440 - 380);
+        green = 0.0;
+        blue = 1.0;
+    } else if((Wavelength >= 440) && (Wavelength < 490)) {
+        red = 0.0;
+        green = (Wavelength - 440) / (490 - 440);
+        blue = 1.0;
+    } else if((Wavelength >= 490) && (Wavelength < 510)) {
+        red = 0.0;
+        green = 1.0;
+        blue = -(Wavelength - 510) / (510 - 490);
+    } else if((Wavelength >= 510) && (Wavelength < 580)) {
+        red = (Wavelength - 510) / (580 - 510);
+        green = 1.0;
+        blue = 0.0;
+    } else if((Wavelength >= 580) && (Wavelength < 645)) {
+        red = 1.0;
+        green = -(Wavelength - 645) / (645 - 580);
+        blue = 0.0;
+    } else if((Wavelength >= 645) && (Wavelength < 781)) {
+        red = 1.0;
+        green = 0.0;
+        blue = 0.0;
+    } else {
+        red = 0.0;
+        green = 0.0;
+        blue = 0.0;
+    }
+
+    // Let the intensity fall off near the vision limits
+
+    double intensity_factor;
+
+    if((Wavelength >= 380) && (Wavelength < 420)) {
+        intensity_factor = 0.3 + 0.7 * (Wavelength - 380) / (420 - 380);
+    } else if((Wavelength >= 420) && (Wavelength < 701)) {
+        intensity_factor = 1.0;
+    } else if((Wavelength >= 701) && (Wavelength < 781)) {
+        intensity_factor = 0.3 + 0.7 * (780 - Wavelength) / (780 - 700);
+    } else {
+        intensity_factor = 0.0;
+    }
+
+    Color color(
+        red == 0.0 ? 0 : (int)std::pow(red * intensity_factor, Gamma),
+        green == 0.0 ? 0 : (int)std::pow(green * intensity_factor, Gamma),
+        blue == 0.0 ? 0 : (int)std::pow(blue * intensity_factor, Gamma),
+    )
+
+    return color;
+}
+
+
 Bitmap::Bitmap(int width, int height)
     : width(width), height(height), colors(std::vector<Color>(width * height))
 {

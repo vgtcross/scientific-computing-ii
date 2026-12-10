@@ -13,14 +13,15 @@ struct Ray {
     // represents the set of points {start + t * direction : t >= 0}
     // (direction is a unit vector)
     Point2d start, direction;
+    double wavelenght;
     double intensity;
     int colissions;
 
     Ray();
 
-    Ray(Point2d start, Point2d direction, double intensity);
+    Ray(Point2d start, Point2d direction, double wavelenght, double intensity);
     
-    Ray(Point2d start, Point2d direction, double intensity, int colissions);
+    Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int colissions);
 
     Point2d target(double t);
 
