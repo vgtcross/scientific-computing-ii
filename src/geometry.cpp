@@ -52,6 +52,35 @@ Substance::Substance(double opticalDensity)
 {
 }
 
+Substance::Substance(const char* name)
+{
+    // Straight from wikipedia
+    if (name == "air"){
+        opticalDensity = 1.000273;
+    } else 
+    if (name == "water"){
+        opticalDensity = 1.333;
+    } else 
+    if (name == "ethanol"){
+        opticalDensity = 1.361;
+    } else 
+    if (name == "ice"){
+        opticalDensity = 1.31;
+    } else 
+    if (name == "diamond"){
+        opticalDensity = 2.417;
+    } else 
+    if (name == "vegetable oil"){
+        opticalDensity = 1.47;
+    } else 
+    if (name == "flint glass"){
+        opticalDensity = 1.60;
+    } else {
+        opticalDensity = 1.0;
+    }
+    
+}
+
 double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector) {
     // Schlick approximation (wavelenght dependency to be implemented)
     double R_0 = std::pow((from.opticalDensity - to.opticalDensity) / (from.opticalDensity + to.opticalDensity), 2);

@@ -36,6 +36,7 @@ struct Substance {
 
     Substance();
     Substance(double opticalDensity);
+    Substance(const char* name);
 };
 
 double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector);
