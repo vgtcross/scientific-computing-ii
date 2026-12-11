@@ -40,6 +40,8 @@ struct Substance {
 
 double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector);
 
+Point2d refractionDirection(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector);
+
 struct CircularArc {
     // endpoint, endpoint, center
     Point2d start, end, center;

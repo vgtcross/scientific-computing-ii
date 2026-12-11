@@ -47,7 +47,7 @@ int main() {
         }
     }
     
-    Ray ray(Point2d(150, 0), Point2d(0, 1), 670, 1);
+    Ray ray(Point2d(155, 0), Point2d(0, 1), 670, 1);
     
     for (int i = 0; i < 100; ++i) {
         double t = std::numeric_limits<double>::infinity();
@@ -71,10 +71,10 @@ int main() {
         
         if (t != std::numeric_limits<double>::infinity()) {
             std::cout << target(ray, t).x << ' ' << target(ray, t).y << std::endl;
-            bitmap.drawLineSetColor(lineToTarget(ray, t), waveLengthToRGB(ray.wavelength));
+            bitmap.drawLineSetColor(lineToTarget(ray, t), wavelengthToRGB(ray.wavelength));
             ray = Ray(target(ray, t), newDirection, ray.wavelength, ray.intensity);
         } else {
-            bitmap.drawLineSetColor(lineToTarget(ray, 1000), waveLengthToRGB(ray.wavelength));
+            bitmap.drawLineSetColor(lineToTarget(ray, 1000), wavelengthToRGB(ray.wavelength));
             break;
         }
     }

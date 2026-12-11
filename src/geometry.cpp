@@ -59,6 +59,19 @@ double reflectionCoefficient(const Substance& from, const Substance& to, const R
     return R_0 + (1 - R_0) * std::pow(1 - cosTheta, 5);
 }
 
+Point2d refractionDirection(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector){
+    double opticalDensityRatio = from.opticalDensity / to.opticalDensity;
+    double rayNormalCrossProduct = cross(ray.direction, normalizedNormalVector);
+    // total reflection
+    if (rayNormalCrossProduct * opticalDensityRatio >= 1) return Point2d(0, 0);
+    // Snell's law
+    double rayNormalRelativeDirection = dot(normalizedNormalVector, ray.direction) >= 0 ? 1 : -1;
+    double perpendicularComponent = rayNormalRelativeDirection * rayNormalCrossProduct * opticalDensityRatio;
+    Point2d perpendicularToNormal = rayNormalRelativeDirection * rotate90ccw(perpendicularComponent * normalizedNormalVector);
+    Point2d parallelToNormal = rayNormalRelativeDirection * std::sqrt(1 - std::pow(perpendicularComponent, 2)) * normalizedNormalVector;
+    return perpendicularToNormal + parallelToNormal;
+}
+
 CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d) : start(Point2d(x1, y1)), end(Point2d(x2, y2)) {
     start = Point2d(x1, y1);
     end = Point2d(x2, y2);

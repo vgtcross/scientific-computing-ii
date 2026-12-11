@@ -1,4 +1,4 @@
-// Inspiration from Aerideus (Youtube)
+// Inspiration to Bitmap implementation from Aerideus (Youtube)
 
 #include <iostream>
 #include <fstream>
@@ -21,33 +21,34 @@ Color::Color(double r, double g ,double b)
 // Source - https://stackoverflow.com/a/14917481
 // Posted by Tarcísio G. Rodrigues, modified by community. See post 'Timeline' for change history
 // Retrieved 2026-12-10, License - CC BY-SA 4.0
+// Converted to C++ and fixed too many bugs
 
-Color waveLengthToRGB(double Wavelength) {
+Color wavelengthToRGB(double wavelength) {
     const double gamma = 0.80;
     
     double red, green, blue;
 
-    if((Wavelength >= 380) && (Wavelength < 440)) {
-        red = -(Wavelength - 440) / (440 - 380);
+    if((wavelength >= 380) && (wavelength < 440)) {
+        red = -(wavelength - 440) / (440 - 380);
         green = 0.0;
         blue = 1.0;
-    } else if((Wavelength >= 440) && (Wavelength < 490)) {
+    } else if((wavelength >= 440) && (wavelength < 490)) {
         red = 0.0;
-        green = (Wavelength - 440) / (490 - 440);
+        green = (wavelength - 440) / (490 - 440);
         blue = 1.0;
-    } else if((Wavelength >= 490) && (Wavelength < 510)) {
+    } else if((wavelength >= 490) && (wavelength < 510)) {
         red = 0.0;
         green = 1.0;
-        blue = -(Wavelength - 510) / (510 - 490);
-    } else if((Wavelength >= 510) && (Wavelength < 580)) {
-        red = (Wavelength - 510) / (580 - 510);
+        blue = -(wavelength - 510) / (510 - 490);
+    } else if((wavelength >= 510) && (wavelength < 580)) {
+        red = (wavelength - 510) / (580 - 510);
         green = 1.0;
         blue = 0.0;
-    } else if((Wavelength >= 580) && (Wavelength < 645)) {
+    } else if((wavelength >= 580) && (wavelength < 645)) {
         red = 1.0;
-        green = -(Wavelength - 645) / (645 - 580);
+        green = -(wavelength - 645) / (645 - 580);
         blue = 0.0;
-    } else if((Wavelength >= 645) && (Wavelength < 781)) {
+    } else if((wavelength >= 645) && (wavelength < 781)) {
         red = 1.0;
         green = 0.0;
         blue = 0.0;
@@ -59,22 +60,22 @@ Color waveLengthToRGB(double Wavelength) {
 
     // intensity_factor to adjust values near the vision limits
 
-    double intensity_factor;
+    double intensityFactor;
 
-    if((Wavelength >= 380) && (Wavelength < 420)) {
-        intensity_factor = 0.3 + 0.7 * (Wavelength - 380) / (420 - 380);
-    } else if((Wavelength >= 420) && (Wavelength < 701)) {
-        intensity_factor = 1.0;
-    } else if((Wavelength >= 701) && (Wavelength < 781)) {
-        intensity_factor = 0.3 + 0.7 * (780 - Wavelength) / (780 - 700);
+    if((wavelength >= 380) && (wavelength < 420)) {
+        intensityFactor = 0.3 + 0.7 * (wavelength - 380) / (420 - 380);
+    } else if((wavelength >= 420) && (wavelength < 701)) {
+        intensityFactor = 1.0;
+    } else if((wavelength >= 701) && (wavelength < 781)) {
+        intensityFactor = 0.3 + 0.7 * (780 - wavelength) / (780 - 700);
     } else {
-        intensity_factor = 0.0;
+        intensityFactor = 0.0;
     }
 
     Color color(
-        red == 0.0 ? 0 : (int)std::pow(red * intensity_factor, gamma),
-        green == 0.0 ? 0 : (int)std::pow(green * intensity_factor, gamma),
-        blue == 0.0 ? 0 : (int)std::pow(blue * intensity_factor, gamma)
+        red == 0.0 ? 0 : (int)std::pow(red * intensityFactor, gamma),
+        green == 0.0 ? 0 : (int)std::pow(green * intensityFactor, gamma),
+        blue == 0.0 ? 0 : (int)std::pow(blue * intensityFactor, gamma)
     );
 
     return color;

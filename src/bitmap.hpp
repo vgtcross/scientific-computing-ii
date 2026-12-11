@@ -11,7 +11,7 @@ struct Color{
     Color(double r, double g, double b);
 };
 
-Color waveLengthToRGB(double Wavelength);
+Color wavelengthToRGB(double Wavelength);
 
 class Bitmap{
     public:

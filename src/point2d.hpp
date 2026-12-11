@@ -4,7 +4,7 @@ struct Point2d {
     double x, y;
 
     Point2d();
-    
+
     Point2d(double x, double y);
 };
 
