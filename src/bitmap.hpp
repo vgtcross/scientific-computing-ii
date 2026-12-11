@@ -11,6 +11,19 @@ struct Color{
     Color(double r, double g, double b);
 };
 
+Color operator+(Color a, Color b);
+Color operator-(Color a, Color b);
+Color operator*(double a, Color b);
+Color operator*(Color a, double b);
+Color operator/(Color a, double b);
+
+Color operator+=(Color &a, Color b);
+Color operator-=(Color &a, Color b);
+Color operator*=(Color &a, double r);
+Color operator/=(Color &a, double r);
+
+bool operator==(Point2d a, Point2d b);
+
 Color wavelengthToRGB(double Wavelength);
 
 class Bitmap{

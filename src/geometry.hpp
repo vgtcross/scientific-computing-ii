@@ -2,6 +2,14 @@
 
 #include "point2d.hpp"
 
+struct Substance {
+    double opticalDensity;
+
+    Substance();
+    Substance(double opticalDensity);
+    Substance(const char* name);
+};
+
 struct LineSegment {
     Point2d start, end;
 
@@ -32,14 +40,6 @@ LineSegment lineToTarget(const Ray& ray, double t);
 Point2d mirrorDirectionOverNormalVector(const Ray& ray, const Point2d& normalizedNormalVector);
 
 Point2d mirrorDirectionOverTangentVector(const Ray& ray, const Point2d& normalizedTangentVector);
-
-struct Substance {
-    double opticalDensity;
-
-    Substance();
-    Substance(double opticalDensity);
-    Substance(const char* name);
-};
 
 double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector);
 

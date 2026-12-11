@@ -18,6 +18,55 @@ Color::Color(double r, double g ,double b)
 {
 }
 
+Color operator+(Color a, Color b) {
+    return Color(a.r + b.r, a.g + b.g, a.b + b.b);
+}
+
+Color operator-(Color a, Color b) {
+    return Color(a.r - b.r, a.g - b.g, a.b - b.b);
+}
+Color operator*(double a, Color b) {
+    return Color(a * b.r, a * b.g, a * b.b);
+}
+Color operator*(Color a, double b) {
+    return Color(b * a.r, b * a.g, b * a.b);
+}
+Color operator/(Color a, double b) {
+    return Color(a.r / b, a.g / b, a.b / b);
+}
+
+Color operator+=(Color &a, Color b) {
+    a.r += b.r;
+    a.g += b.g;
+    a.b += b.b;
+    return a;
+}
+
+Color operator-=(Color &a, Color b) {
+    a.r -= b.r;
+    a.g -= b.g;
+    a.b -= b.b;
+    return a;
+}
+
+Color operator*=(Color &a, double b) {
+    a.r *= b;
+    a.g *= b;
+    a.b *= b;
+    return a;
+}
+
+Color operator/=(Color &a, double b) {
+    a.r /= b;
+    a.g /= b;
+    a.b /= b;
+    return a;
+}
+
+bool operator==(Color a, Color b) {
+    return (a.r == b.r && b.g == a.g && a.b == b.b);
+}
+
 // Source - https://stackoverflow.com/a/14917481
 // Posted by Tarcísio G. Rodrigues, modified by community. See post 'Timeline' for change history
 // Retrieved 2026-12-10, License - CC BY-SA 4.0
