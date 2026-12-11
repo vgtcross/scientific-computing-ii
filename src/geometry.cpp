@@ -33,9 +33,6 @@ void Ray::updateOnCollision(const Substance& from, const Substance& to, double t
     const double temporaryAttenuationFactor = 0.69;
     const double temporaryEpsilon = 1e-10;
     intensity *= temporaryAttenuationFactor;
-    start = target(*this, t);
-    direction = mirrorDirectionOverNormalVector(*this, normalizedNormalVector);
-    start += temporaryEpsilon * direction;
     // total reflection check
     if (squareNorm(refractionVector) != 0.0){
         // refracted ray
@@ -44,6 +41,9 @@ void Ray::updateOnCollision(const Substance& from, const Substance& to, double t
         rays.push_back(newRay);
         intensity *= SchlickFactor;
     }
+    start = target(*this, t);
+    direction = mirrorDirectionOverNormalVector(*this, normalizedNormalVector);
+    start += temporaryEpsilon * direction;
 }
 
 Point2d target(const Ray& ray, double t) {
@@ -115,7 +115,7 @@ Point2d refractionDirection(const Substance& from, const Substance& to, const Ra
     // Snell's law
     double rayNormalRelativeDirection = dot(normalizedNormalVector, ray.direction) >= 0 ? 1 : -1;
     double perpendicularComponent = rayNormalRelativeDirection * rayNormalCrossProduct * opticalDensityRatio;
-    Point2d perpendicularToNormal = rayNormalRelativeDirection * rotate90ccw(perpendicularComponent * normalizedNormalVector);
+    Point2d perpendicularToNormal = -rotate90ccw(perpendicularComponent * normalizedNormalVector);
     Point2d parallelToNormal = rayNormalRelativeDirection * std::sqrt(1 - std::pow(perpendicularComponent, 2)) * normalizedNormalVector;
     return perpendicularToNormal + parallelToNormal;
 }
