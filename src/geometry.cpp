@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numeric>
+#include <vector>
 #include "point2d.hpp"
 #include "geometry.hpp"
 
@@ -25,6 +26,24 @@ Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity)
 Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int colissions) 
     : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(colissions)
 {
+}
+
+void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& normalizedNormalVector, std::vector<Ray>& rays) {
+    Point2d refractionVector = refractionDirection(from, to, *this, normalizedNormalVector);
+    const double temporaryAttenuationFactor = 0.69;
+    const double temporaryEpsilon = 1e-10;
+    intensity *= temporaryAttenuationFactor;
+    start = target(*this, t);
+    direction = mirrorDirectionOverNormalVector(*this, normalizedNormalVector);
+    start += temporaryEpsilon * direction;
+    // total reflection check
+    if (squareNorm(refractionVector) != 0.0){
+        // refracted ray
+        double SchlickFactor = reflectionCoefficient(from, to, *this, normalizedNormalVector);
+        Ray newRay = Ray(target(*this, t) + temporaryEpsilon * refractionVector, refractionVector, wavelength, intensity * (1 - SchlickFactor), colissions++);
+        rays.push_back(newRay);
+        intensity *= SchlickFactor;
+    }
 }
 
 Point2d target(const Ray& ray, double t) {

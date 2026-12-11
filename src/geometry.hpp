@@ -21,6 +21,8 @@ struct Ray {
     Ray(Point2d start, Point2d direction, double wavelenght, double intensity);
     
     Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int colissions);
+
+    void updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& normalizedNormalVector, std::vector<Ray>& rays);
 };
 
 Point2d target(const Ray& ray, double t);
