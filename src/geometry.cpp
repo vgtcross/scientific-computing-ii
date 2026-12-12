@@ -1,6 +1,6 @@
 #include <algorithm>
 #include <cmath>
-#include <numeric>
+#include <string>
 #include <vector>
 #include "point2d.hpp"
 #include "geometry.hpp"
@@ -71,7 +71,7 @@ Substance::Substance(double opticalDensity)
 {
 }
 
-Substance::Substance(const char* name)
+Substance::Substance(std::string name)
 {
     // Straight from wikipedia
     if (name == "air"){
@@ -108,6 +108,7 @@ double reflectionCoefficient(const Substance& from, const Substance& to, const R
 }
 
 Point2d refractionDirection(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector){
+    // wavelenght dependency to optical density
     double opticalDensityRatio = from.opticalDensity / to.opticalDensity;
     double rayNormalCrossProduct = cross(ray.direction, normalizedNormalVector);
     // total reflection

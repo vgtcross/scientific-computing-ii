@@ -1,5 +1,7 @@
 #pragma once
 
+#include <string>
+#include <vector>
 #include "point2d.hpp"
 
 struct Substance {
@@ -7,7 +9,7 @@ struct Substance {
 
     Substance();
     Substance(double opticalDensity);
-    Substance(const char* name);
+    Substance(std::string name);
 };
 
 struct LineSegment {
