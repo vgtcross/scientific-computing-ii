@@ -126,9 +126,76 @@ Color wavelengthToRGB(double wavelength) {
     return color;
 }
 
-
 Bitmap::Bitmap(int width, int height)
     : width(width), height(height), colors(std::vector<Color>(width * height)) {}
+
+void Bitmap::drawLine(const Point2d& point1, const Point2d& point2, const Color& color, std::function<void(Point2d, const Color&)> updateColor) {
+    Point2d cd1 = Point2d(point1.x, point1.y);
+    Point2d cd2 = Point2d(point2.x, point2.y);
+
+    double dx = cd1.x - cd2.x;
+    double dy = cd1.y - cd2.y;
+
+    double k = dy / dx;
+    double inv_k = 1.0 / k;
+
+    if (-1 > k || k > 1) {
+        if (cd1.y > cd2.y) {
+            Point2d temp = cd1;
+            cd1 = cd2;
+            cd2 = temp;
+        }
+        while (cd1.y <= cd2.y) {
+            if (cd1.y >= 0 && cd1.y < height && cd1.x >= 0 && cd1.x < width) {
+                updateColor(cd1, color);
+            }
+            cd1.y += 1;
+            cd1.x += inv_k;
+        }
+    } else {
+        if (cd1.x > cd2.x) {
+            Point2d temp = cd1;
+            cd1 = cd2;
+            cd2 = temp;
+        }
+        while (cd1.x <= cd2.x) {
+            if (cd1.y >= 0 && cd1.y < height && cd1.x >= 0 && cd1.x < width) {
+                updateColor(cd1, color);
+            }
+            cd1.x += 1;
+            cd1.y += k;
+        }   
+    }
+}
+
+void Bitmap::drawArc(const CircularArc& arc, const Color& color, std::function<void(Point2d, const Color&)> updateColor) {
+    double x = arc.radius;
+    double y = 0.0;
+    
+    Point2d arc_vector = arc.end - arc.start;
+    
+    while (y <= x) {
+        std::array<Point2d, 8> reflections = {
+            Point2d(x,  y),  Point2d(y,  x),
+            Point2d(x, -y),  Point2d(y, -x),
+            Point2d(-x, y),  Point2d(-y, x),
+            Point2d(-x, -y), Point2d(-y, -x)
+        };
+        
+        for (auto& reflection : reflections) {
+            Point2d point_vector = reflection + arc.center;
+            if (cross(point_vector - arc.start, arc_vector) >= 0 && point_vector.y >= 0 && point_vector.y < height && point_vector.x >= 0 && point_vector.x < width){
+                updateColor(point_vector, color);
+            }
+        }
+        
+        y += 1;
+        double d = x * x + y * y;
+        if (d > arc.radius*arc.radius) {
+            x -= 1;
+        }
+    }
+}
 
 Color Bitmap::getColor(int x_position, int y_position) {
     return colors[y_position * width + x_position];
@@ -165,42 +232,7 @@ void Bitmap::addColor(Point2d point, const Color& color) {
 }
 
 void Bitmap::drawLineSetColor(const Point2d& point1, const Point2d& point2, const Color& color) {
-    Point2d cd1 = Point2d(point1.x, point1.y);
-    Point2d cd2 = Point2d(point2.x, point2.y);
-
-    double dx = cd1.x - cd2.x;
-    double dy = cd1.y - cd2.y;
-
-    double k = dy / dx;
-    double inv_k = 1.0 / k;
-
-    if (-1 > k || k > 1) {
-        if (cd1.y > cd2.y) {
-            Point2d temp = cd1;
-            cd1 = cd2;
-            cd2 = temp;
-        }
-        while (cd1.y <= cd2.y) {
-            if (cd1.y >= 0 && cd1.y < height && cd1.x >= 0 && cd1.x < width) {
-                setColor((int) cd1.x, (int) cd1.y, color);
-            }
-            cd1.y += 1;
-            cd1.x += inv_k;
-        }
-    } else {
-        if (cd1.x > cd2.x) {
-            Point2d temp = cd1;
-            cd1 = cd2;
-            cd2 = temp;
-        }
-        while (cd1.x <= cd2.x) {
-            if (cd1.y >= 0 && cd1.y < height && cd1.x >= 0 && cd1.x < width) {
-                setColor((int) cd1.x, (int) cd1.y, color);
-            }
-            cd1.x += 1;
-            cd1.y += k;
-        }   
-    }
+    drawLine(point1, point2, color, [this](Point2d point, const Color& c) {this->setColor(point, c);});
 }
 
 void Bitmap::drawLineSetColor(const LineSegment& line, const Color& color) {
@@ -208,42 +240,7 @@ void Bitmap::drawLineSetColor(const LineSegment& line, const Color& color) {
 }
 
 void Bitmap::drawLineAddColor(const Point2d& point1, const Point2d& point2, const Color& color) {
-    Point2d cd1 = Point2d(point1.x, point1.y);
-    Point2d cd2 = Point2d(point2.x, point2.y);
-
-    double dx = cd1.x - cd2.x;
-    double dy = cd1.y - cd2.y;
-
-    double k = dy / dx;
-    double inv_k = 1.0 / k;
-
-    if (-1 > k || k > 1) {
-        if (cd1.y > cd2.y) {
-            Point2d temp = cd1;
-            cd1 = cd2;
-            cd2 = temp;
-        }
-        while (cd1.y <= cd2.y) {
-            if (cd1.y >= 0 && cd1.y < height && cd1.x >= 0 && cd1.x < width) {
-                addColor((int) cd1.x, (int) cd1.y, color);
-            }
-            cd1.y += 1;
-            cd1.x += inv_k;
-        }
-    } else {
-        if (cd1.x > cd2.x) {
-            Point2d temp = cd1;
-            cd1 = cd2;
-            cd2 = temp;
-        }
-        while (cd1.x <= cd2.x) {
-            if (cd1.y >= 0 && cd1.y < height && cd1.x >= 0 && cd1.x < width) {
-                addColor((int) cd1.x, (int) cd1.y, color);
-            }
-            cd1.x += 1;
-            cd1.y += k;
-        }   
-    }
+    drawLine(point1, point2, color, [this](Point2d point, const Color& c) {this->addColor(point, c);});
 }
 
 void Bitmap::drawLineAddColor(const LineSegment& line, const Color& color) {
@@ -251,61 +248,11 @@ void Bitmap::drawLineAddColor(const LineSegment& line, const Color& color) {
 }
 
 void Bitmap::drawArcSetColor(const CircularArc& arc, const Color& color) {
-    double x = arc.radius;
-    double y = 0.0;
-    
-    Point2d arc_vector = arc.end - arc.start;
-    
-    while (y <= x) {
-        std::array<Point2d, 8> reflections = {
-            Point2d(x,  y),  Point2d(y,  x),
-            Point2d(x, -y),  Point2d(y, -x),
-            Point2d(-x, y),  Point2d(-y, x),
-            Point2d(-x, -y), Point2d(-y, -x)
-        };
-        
-        for (auto& reflection : reflections) {
-            Point2d point_vector = reflection + arc.center;
-            if (cross(point_vector - arc.start, arc_vector) >= 0 && point_vector.y >= 0 && point_vector.y < height && point_vector.x >= 0 && point_vector.x < width){
-                setColor((int) (point_vector.x), (int) (point_vector.y), color);
-            }
-        }
-        
-        y += 1;
-        double d = x * x + y * y;
-        if (d > arc.radius*arc.radius) {
-            x -= 1;
-        }
-    }
+    drawArc(arc, color, [this](Point2d point, const Color& c) {this->setColor(point, c);});
 }
 
 void Bitmap::drawArcAddColor(const CircularArc& arc, const Color& color) {
-    double x = arc.radius;
-    double y = 0.0;
-
-    Point2d arc_vector = arc.end - arc.start;
-        
-    while (y <= x) {
-        std::array<Point2d, 8> reflections = {
-            Point2d(x,  y),  Point2d(y,  x),
-            Point2d(x, -y),  Point2d(y, -x),
-            Point2d(-x, y),  Point2d(-y, x),
-            Point2d(-x, -y), Point2d(-y, -x)
-        };
-        
-        for (auto& reflection : reflections) {
-            Point2d point_vector = reflection + arc.center;
-            if (cross(point_vector - arc.start, arc_vector) >= 0 && point_vector.y >= 0 && point_vector.y < height && point_vector.x >= 0 && point_vector.x < width){
-                addColor((int) (point_vector.x), (int) (point_vector.y), color);
-            }
-        }
-        
-        y += 1;
-        double d = x * x + y * y;
-        if (d > arc.radius*arc.radius) {
-            x -= 1;
-        }
-    }
+    drawArc(arc, color, [this](Point2d point, const Color& c) {this->addColor(point, c);});
 }
 
 void Bitmap::save(const char* path) {
