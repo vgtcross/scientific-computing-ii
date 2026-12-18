@@ -55,7 +55,7 @@ Point2d operator/=(Point2d &a, double r) {
 }
 
 bool operator==(Point2d a, Point2d b) {
-    return a.x == b.x && b.y == a.y;
+    return a.x == b.x && a.y == b.y;
 }
 
 double dot(Point2d a, Point2d b) {

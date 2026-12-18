@@ -5,44 +5,34 @@
 #include "point2d.hpp"
 #include "geometry.hpp"
 
-LineSegment::LineSegment()
-{
-}
+LineSegment::LineSegment() {}
 
 LineSegment::LineSegment(Point2d start, Point2d end)
-    : start(start), end(end)
-{
-}
+    : start(start), end(end) {}
 
-Ray::Ray()
-{
-}
+Ray::Ray() {}
 
 Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity) 
-    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(0)
-{
-}
+    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(0) {}
 
 Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int colissions) 
-    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(colissions)
-{
-}
+    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(colissions) {}
 
-void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& normalizedNormalVector, std::vector<Ray>& rays) {
-    Point2d refractionVector = refractionDirection(from, to, *this, normalizedNormalVector);
+void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& unitNormalVector, std::vector<Ray>& rays) {
+    Point2d refractionVector = refractionDirection(from, to, *this, unitNormalVector);
     const double temporaryAttenuationFactor = 0.69;
     const double temporaryEpsilon = 1e-10;
     intensity *= temporaryAttenuationFactor;
     // total reflection check
     if (squareNorm(refractionVector) != 0.0){
         // refracted ray
-        double SchlickFactor = reflectionCoefficient(from, to, *this, normalizedNormalVector);
+        double SchlickFactor = reflectionCoefficient(from, to, *this, unitNormalVector);
         Ray newRay = Ray(target(*this, t) + temporaryEpsilon * refractionVector, refractionVector, wavelength, intensity * (1 - SchlickFactor), colissions++);
         rays.push_back(newRay);
         intensity *= SchlickFactor;
     }
     start = target(*this, t);
-    direction = mirrorDirectionOverNormalVector(*this, normalizedNormalVector);
+    direction = mirrorDirectionOverNormalVector(*this, unitNormalVector);
     start += temporaryEpsilon * direction;
 }
 
@@ -62,37 +52,26 @@ Point2d mirrorDirectionOverTangentVector(const Ray& ray, const Point2d& normaliz
     return -(ray.direction - (2 * dot(ray.direction, normalizedTangentVector)) * normalizedTangentVector);
 }
 
-Substance::Substance()
-{
-}
+Substance::Substance() {}
 
 Substance::Substance(double opticalDensity)
-    : opticalDensity(opticalDensity)
-{
-}
+    : opticalDensity(opticalDensity) {}
 
-Substance::Substance(std::string name)
-{
+Substance::Substance(std::string name) {
     // Straight from wikipedia
     if (name == "air"){
         opticalDensity = 1.000273;
-    } else 
-    if (name == "water"){
+    } else if (name == "water"){
         opticalDensity = 1.333;
-    } else 
-    if (name == "ethanol"){
+    } else if (name == "ethanol"){
         opticalDensity = 1.361;
-    } else 
-    if (name == "ice"){
+    } else if (name == "ice"){
         opticalDensity = 1.31;
-    } else 
-    if (name == "diamond"){
+    } else if (name == "diamond"){
         opticalDensity = 2.417;
-    } else 
-    if (name == "vegetable oil"){
+    } else if (name == "vegetable oil"){
         opticalDensity = 1.47;
-    } else 
-    if (name == "flint glass"){
+    } else if (name == "flint glass"){
         opticalDensity = 1.60;
     } else {
         opticalDensity = 1.0;
@@ -107,7 +86,7 @@ double reflectionCoefficient(const Substance& from, const Substance& to, const R
     return R_0 + (1 - R_0) * std::pow(1 - cosTheta, 5);
 }
 
-Point2d refractionDirection(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector){
+Point2d refractionDirection(const Substance& from, const Substance& to, const Ray& ray, const Point2d& normalizedNormalVector) {
     // wavelenght dependency to optical density
     double opticalDensityRatio = from.opticalDensity / to.opticalDensity;
     double rayNormalCrossProduct = cross(ray.direction, normalizedNormalVector);
@@ -163,7 +142,6 @@ double intersect(const Ray& ray, const CircularArc& arc) {
         return std::numeric_limits<double>::infinity();
     else {
         double t = std::numeric_limits<double>::infinity();
-        bool found = 0;
         double sqrt_D = std::sqrt(b*b - 4*c);
         double t1 = (-b + sqrt_D) / 2;
         double t2 = (-b - sqrt_D) / 2;
@@ -171,8 +149,6 @@ double intersect(const Ray& ray, const CircularArc& arc) {
         for (double t_opt : {t1, t2}) {
             if (t_opt >= eps && cross(target(ray, t_opt) - arc.start, arc.end - arc.start) >= 0) {
                 t = std::min(t, t_opt);
-                
-                found = 1;
             }
         }
         

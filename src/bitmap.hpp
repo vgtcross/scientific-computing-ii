@@ -22,7 +22,7 @@ Color operator-=(Color &a, Color b);
 Color operator*=(Color &a, double r);
 Color operator/=(Color &a, double r);
 
-Color wavelengthToRGB(double Wavelength);
+Color wavelengthToRGB(double wavelength);
 
 class Bitmap {
     public:
@@ -30,17 +30,17 @@ class Bitmap {
 
         Bitmap(int width, int height);
 
-        Color getColor(int width, int height);
+        Color getColor(int x_position, int y_position);
 
         Color getColor(Point2d point);
         
-        void setColor(int width, int height, const Color& color);
+        void setColor(int x_position, int y_position, const Color& color);
         
         void setColor(Point2d point, const Color& color);
 
-        void setBlack(int width, int height);
+        void setBlack(int x_position, int y_position);
 
-        void addColor(int width, int height, const Color& color);
+        void addColor(int x_position, int y_position, const Color& color);
         
         void addColor(Point2d point, const Color& color);
         
