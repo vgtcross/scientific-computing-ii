@@ -5,10 +5,11 @@
 #include "point2d.hpp"
 
 struct Substance {
-    double opticalDensity;
+    // refractive index dispersion coefficients
+    // refractiveIndex(wavelength) = A + B * exp(c * wavelength)
+    double A, B, C;
 
     Substance();
-    Substance(double opticalDensity);
     Substance(std::string name);
 };
 
@@ -49,6 +50,8 @@ LineSegment lineToTarget(const Ray& ray, double t);
 Point2d mirrorDirectionOverNormalVector(const Ray& ray, const Point2d& unitNormalVector);
 
 Point2d mirrorDirectionOverTangentVector(const Ray& ray, const Point2d& unitTangentVector);
+
+double refractiveIndex(const Substance& substance, double wavelength);
 
 double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& unitNormalVector);
 

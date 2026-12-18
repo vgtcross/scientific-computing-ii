@@ -11,8 +11,8 @@
 Color::Color()
     : r(0), g(0), b(0) {}
 
-Color::Color(double r, double g ,double b)
-    : r(r), b(b), g(g) {}
+Color::Color(double r, double g, double b)
+    : r(r), g(g), b(b) {}
 
 Color operator+(Color a, Color b) {
     return Color(a.r + b.r, a.g + b.g, a.b + b.b);
