@@ -32,19 +32,17 @@ Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, 
 void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& unitNormalVector, std::vector<Ray>& rays) {
     Point2d refractionVector = refractionDirection(from, to, *this, unitNormalVector);
     const double temporaryAttenuationFactor = 0.69;
-    const double temporaryEpsilon = 1e-10;
     intensity *= temporaryAttenuationFactor;
     // total reflection check
     if (squareNorm(refractionVector) != 0.0){
         // refracted ray
         double SchlickFactor = reflectionCoefficient(from, to, *this, unitNormalVector);
-        Ray newRay = Ray(target(*this, t) + temporaryEpsilon * refractionVector, refractionVector, wavelength, intensity * (1 - SchlickFactor), colissions++);
+        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1 - SchlickFactor), colissions++);
         rays.push_back(newRay);
         intensity *= SchlickFactor;
     }
     start = target(*this, t);
     direction = mirrorDirectionOverNormalVector(*this, unitNormalVector);
-    start += temporaryEpsilon * direction;
 }
 
 Substance::Substance() : A(1), B(0), C(0) {}
