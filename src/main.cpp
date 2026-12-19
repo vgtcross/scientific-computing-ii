@@ -76,6 +76,7 @@ int main() {
     rays.push_back(Ray(Point2d(5, 300), Point2d(1.0, 0.0), 640, 0.25, 1));
     rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 610, 0.25, 1));
     rays.push_back(Ray(Point2d(5, 500), Point2d(1.0, 0.0), 580, 0.25, 1));
+    rays.push_back(Ray(Point2d(605, 500), Point2d(-0.707, 0.707), 580, 0.25, 1));
     
     for (int rayIndex = 0; rayIndex < rays.size(); rayIndex++) {
         Ray ray = rays[rayIndex];
@@ -110,9 +111,10 @@ int main() {
             if (t != std::numeric_limits<double>::infinity()) {
                 bitmap.drawLineAddColor(lineToTarget(ray, t), ray.intensity * wavelengthToRGB(ray.wavelength));
                 if (hitLine) {
-                    ray.updateOnCollision(substances[ray.currentSubstance], substances[lineHit.substanceSum - ray.currentSubstance], t, rotate90ccw(normalize(lineHit.end - lineHit.start)), rays);
+                    Point2d normalVector = cross(lineHit.end - lineHit.start, ray.direction) > 0 ? rotate90ccw(normalize(lineHit.end - lineHit.start)) : -rotate90ccw(normalize(lineHit.end - lineHit.start));
+                    ray.updateOnCollision(substances[ray.currentSubstance], substances[std::abs(lineHit.substanceSum - ray.currentSubstance)], t, normalVector, rays);
                 } else {
-                    ray.updateOnCollision(substances[ray.currentSubstance], substances[arcHit.substanceSum - ray.currentSubstance], t, normalize(target(ray, t) - arcHit.center), rays);
+                    ray.updateOnCollision(substances[ray.currentSubstance], substances[std::abs(arcHit.substanceSum - ray.currentSubstance)], t, normalize(target(ray, t) - arcHit.center), rays);
                 }
                 
             } else {
