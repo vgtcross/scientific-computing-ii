@@ -37,10 +37,10 @@ void Ray::updateOnCollision(const Substance& from, const Substance& to, double t
     const double temporaryAttenuationFactor = 0.69;
     intensity *= temporaryAttenuationFactor;
     // total reflection check
-    if (squareNorm(refractionVector) != 0.0){
+    if (squareNorm(refractionVector) >= 0.5){
         // refracted ray
         double SchlickFactor = reflectionCoefficient(from, to, *this, unitNormalVector);
-        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1 - SchlickFactor), to.index, colissions++);
+        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1.0 - SchlickFactor), to.index, colissions++);
         rays.push_back(newRay);
         intensity *= SchlickFactor;
     }
@@ -119,7 +119,7 @@ Point2d refractionDirection(const Substance& from, const Substance& to, const Ra
     double refractiveIndexRatio = refractiveIndex(from, ray.wavelength) / refractiveIndex(to, ray.wavelength);
     double rayNormalCrossProduct = cross(ray.direction, unitNormalVector);
     // total reflection
-    if (rayNormalCrossProduct * refractiveIndexRatio >= 1) return Point2d(0, 0);
+    if (rayNormalCrossProduct * refractiveIndexRatio >= 1.0) return Point2d(0, 0);
     // Snell's law
     double rayNormalRelativeDirection = dot(unitNormalVector, ray.direction) >= 0 ? 1 : -1;
     double perpendicularComponent = rayNormalRelativeDirection * rayNormalCrossProduct * refractiveIndexRatio;

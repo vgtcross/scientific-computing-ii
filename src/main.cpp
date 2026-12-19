@@ -72,51 +72,52 @@ int main() {
     
     std::vector<Ray> rays;
 
-    rays.push_back(Ray(Point2d(170, 0), Point2d(0.0, 1.0), 670, 1, 1));
+    rays.push_back(Ray(Point2d(130, 0), Point2d(0.1, 0.995), 670, 1, 1));
     
-    for (Ray ray : rays) {
-            for (int i = 0; i < 1000; ++i) {
-                double t = std::numeric_limits<double>::infinity();
-                Point2d newDirection;
+    for (int rayIndex = 0; rayIndex < rays.size(); rayIndex++) {
+        Ray ray = rays[rayIndex];
+        if (ray.intensity < 1e-6) continue;
+        for (int i = 0; i < 1000; ++i) {
+            double t = std::numeric_limits<double>::infinity();
+            Point2d newDirection;
 
-                LineSegment lineHit;
-                CircularArc arcHit;
-                bool hitLine;
-                
+            LineSegment lineHit;
+            CircularArc arcHit;
+            bool hitLine;
+            
 
-                for (LineSegment& line : lines) {
-                    double t_opt = intersect(ray, line);
-                    if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
-                        t = t_opt;
-                        hitLine = true;
-                        lineHit = line;
-                    }
-                }
-                
-                for (CircularArc& arc : arcs) {
-                    double t_opt = intersect(ray, arc);
-                    if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
-                        t = t_opt;
-                        hitLine = false;
-                        arcHit = arc;
-                    }
-                }
-                
-                if (t != std::numeric_limits<double>::infinity()) {
-                    std::cout << target(ray, t).x << ' ' << target(ray, t).y << std::endl;
-                    bitmap.drawLineAddColor(lineToTarget(ray, t), ray.intensity * wavelengthToRGB(ray.wavelength));
-                    if (hitLine) {
-                        ray.updateOnCollision(substances[ray.currentSubstance], substances[lineHit.substanceSum - ray.currentSubstance], t, rotate90ccw(normalize(lineHit.end - lineHit.start)), rays);
-                    } else {
-                        ray.updateOnCollision(substances[ray.currentSubstance], substances[arcHit.substanceSum - ray.currentSubstance], t, normalize(target(ray, t) - arcHit.center), rays);
-                    }
-                    
-                } else {
-                    bitmap.drawLineSetColor(lineToTarget(ray, 1000), wavelengthToRGB(ray.wavelength));
-                    break;
+            for (LineSegment& line : lines) {
+                double t_opt = intersect(ray, line);
+                if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
+                    t = t_opt;
+                    hitLine = true;
+                    lineHit = line;
                 }
             }
-        }  
+            
+            for (CircularArc& arc : arcs) {
+                double t_opt = intersect(ray, arc);
+                if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
+                    t = t_opt;
+                    hitLine = false;
+                    arcHit = arc;
+                }
+            }
+            
+            if (t != std::numeric_limits<double>::infinity()) {
+                bitmap.drawLineAddColor(lineToTarget(ray, t), ray.intensity * wavelengthToRGB(ray.wavelength));
+                if (hitLine) {
+                    ray.updateOnCollision(substances[ray.currentSubstance], substances[lineHit.substanceSum - ray.currentSubstance], t, rotate90ccw(normalize(lineHit.end - lineHit.start)), rays);
+                } else {
+                    ray.updateOnCollision(substances[ray.currentSubstance], substances[arcHit.substanceSum - ray.currentSubstance], t, normalize(target(ray, t) - arcHit.center), rays);
+                }
+                
+            } else {
+                bitmap.drawLineSetColor(lineToTarget(ray, 1000), wavelengthToRGB(ray.wavelength));
+                break;
+            }
+        }
+    }
 
     bitmap.save("../run/Bitmap.bmp");
     return 0;
