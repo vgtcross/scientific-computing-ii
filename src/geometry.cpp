@@ -7,12 +7,15 @@
 
 LineSegment::LineSegment() {}
 
-LineSegment::LineSegment(Point2d start, Point2d end)
-    : start(start), end(end) {}
+LineSegment::LineSegment(Point2d start, Point2d end, int substanceSum)
+    : start(start), end(end), substanceSum(substanceSum) {}
 
-CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d) : start(Point2d(x1, y1)), end(Point2d(x2, y2)) {
+CircularArc::CircularArc() {}
+
+CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d, int substanceSum) : start(Point2d(x1, y1)), end(Point2d(x2, y2)), substanceSum(substanceSum) {
     start = Point2d(x1, y1);
     end = Point2d(x2, y2);
+    substanceSum = substanceSum;
     if (d < 0) {
         std::swap(start, end);
         d = -d;
@@ -23,11 +26,11 @@ CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d) :
 
 Ray::Ray() {}
 
-Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity) 
-    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(0) {}
+Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int currentSubstance) 
+    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), currentSubstance(currentSubstance), colissions(0) {}
 
-Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int colissions) 
-    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), colissions(colissions) {}
+Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int currentSubstance, int colissions) 
+    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), currentSubstance(currentSubstance), colissions(colissions) {}
 
 void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& unitNormalVector, std::vector<Ray>& rays) {
     Point2d refractionVector = refractionDirection(from, to, *this, unitNormalVector);
@@ -37,7 +40,7 @@ void Ray::updateOnCollision(const Substance& from, const Substance& to, double t
     if (squareNorm(refractionVector) != 0.0){
         // refracted ray
         double SchlickFactor = reflectionCoefficient(from, to, *this, unitNormalVector);
-        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1 - SchlickFactor), colissions++);
+        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1 - SchlickFactor), to.index, colissions++);
         rays.push_back(newRay);
         intensity *= SchlickFactor;
     }
@@ -45,7 +48,7 @@ void Ray::updateOnCollision(const Substance& from, const Substance& to, double t
     direction = mirrorDirectionOverNormalVector(*this, unitNormalVector);
 }
 
-Substance::Substance() : A(1), B(0), C(0) {}
+Substance::Substance() : A(1), B(0), C(0), index(0) {}
 
 Substance::Substance(std::string name) {
     // Approximations for the visible spectrum [380, 780] nm
@@ -54,26 +57,32 @@ Substance::Substance(std::string name) {
         A = 1.000273;
         B = 0;
         C = 0;
+        index = 1;
     } else if (name == "diamond") {
         A = 2.402267366931862;
         B = 1.2760263812026205;
         C = -7.77554635735111e-3;
+        index = 2;
     } else if (name == "quartz-glass") {
         A = 1.4515545628262472;
         B = 0.15517475778106554;
         C = -5.323246734144456e-3;
+        index = 3;
     } else if (name == "soda-lime-glass") {
         A = 1.5148220507413401;
         B = 0.17797093712063408;
         C = -5.186004988929985e-3;
+        index = 4;
     } else if (name == "water") {
         A = 1.3280330262165363;
         B = 0.07918667016226584;
         C = -4.8919233821491375e-3;
+        index = 5;
     } else {
         A = 1;
         B = 0;
         C = 0;
+        index = 0;
     }
 }
 
@@ -82,7 +91,7 @@ Point2d target(const Ray& ray, double t) {
 }
 
 LineSegment lineToTarget(const Ray& ray, double t) {
-    return LineSegment(ray.start, target(ray, t));
+    return LineSegment(ray.start, target(ray, t), ray.currentSubstance);
 }
 
 Point2d mirrorDirectionOverNormalVector(const Ray& ray, const Point2d& unitNormalVector) {
@@ -98,7 +107,6 @@ double refractiveIndex(const Substance& substance, double wavelength) {
 }
 
 double reflectionCoefficient(const Substance& from, const Substance& to, const Ray& ray, const Point2d& unitNormalVector) {
-    // Schlick approximation (wavelenght dependency to be implemented)
     double refractiveIndex_from = refractiveIndex(from, ray.wavelength);
     double refractiveIndex_to = refractiveIndex(to, ray.wavelength);
     double R_0 = std::pow((refractiveIndex_from - refractiveIndex_to) / (refractiveIndex_from + refractiveIndex_to), 2);

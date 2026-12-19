@@ -5,8 +5,11 @@
 #include <iostream>
 
 int main() {
-    const int width = 1200;
-    const int height = 960;
+    int width;    
+    int height;
+
+    std::ifstream fin("../run/test-geometry.txt");
+    fin >> width >> height;
     
     Bitmap bitmap(width, height);
 
@@ -15,31 +18,51 @@ int main() {
             // bitmap.setColor(x, y, Color((double)x / (double)width, 1.0 - ((double)x / (double)width), (double)y / (double)height));
             // bitmap.setColor(x, y, Color(0.2 + 0.8 * x / width, double(y) / height, 1.0 - 0.8 * x / width));
             bitmap.setColor(x, y, Color(0.0, 0.0, 0.0));
-            
         }
     }
-    
-    std::ifstream fin("../run/test-geometry.txt");
-    double temp;
-    fin >> temp >> temp;
+
+    std::vector<Substance> substances;
+    substances.push_back(Substance("vacuum"));
+    substances.push_back(Substance("air"));
+    substances.push_back(Substance("diamond"));
+    substances.push_back(Substance("quartz-glass"));
+    substances.push_back(Substance("soda-lime-glass"));
+    substances.push_back(Substance("water"));
     
     std::string geometry;
+    std::string insideSubstance;
+    std::string outsideSubstance;
     
     std::vector<LineSegment> lines;
     std::vector<CircularArc> arcs;
     
     while (fin >> geometry) {
+        fin >> insideSubstance;
+        fin >> outsideSubstance;
+        
+        int substanceSum = 0;
+
+        if (insideSubstance != outsideSubstance)
+        {
+            if (insideSubstance == "air" || outsideSubstance == "air") substanceSum += 1;
+            if (insideSubstance == "diamond" || outsideSubstance == "diamond") substanceSum += 2;
+            if (insideSubstance == "quartz-glass" || outsideSubstance == "quartz-glass") substanceSum += 3;
+            if (insideSubstance == "soda-lime-glass" || outsideSubstance == "soda-lime-glass") substanceSum += 4;
+            if (insideSubstance == "water" || outsideSubstance == "water") substanceSum += 5;
+        }
+
         if (geometry == "line") {
+
             double x1, y1, x2, y2;
             fin >> x1 >> y1 >> x2 >> y2;
             
-            lines.push_back(LineSegment(Point2d(x1, y1), Point2d(x2, y2)));
+            lines.push_back(LineSegment(Point2d(x1, y1), Point2d(x2, y2), substanceSum));
             bitmap.drawLineSetColor(lines.back(), Color(0.0, 1.0, 0.0));
         } else if (geometry == "arc") {
             double x1, y1, x2, y2, d;
             fin >> x1 >> y1 >> x2 >> y2 >> d;
             
-            arcs.push_back(CircularArc{x1, y1, x2, y2, d});
+            arcs.push_back(CircularArc{x1, y1, x2, y2, d, substanceSum});
             bitmap.drawArcSetColor(arcs.back(), Color(0.0, 1.0, 0.0));
         } else {
             std::cerr << "Geometry doesn't work :3\n";
@@ -47,38 +70,54 @@ int main() {
         }
     }
     
-    Ray ray(Point2d(159.9, 0), Point2d(0, 1), 670, 1);
+    std::vector<Ray> rays;
+
+    rays.push_back(Ray(Point2d(170, 0), Point2d(0.0, 1.0), 670, 1, 1));
     
-    for (int i = 0; i < 1000; ++i) {
-        double t = std::numeric_limits<double>::infinity();
-        Point2d newDirection;
-        
-        for (LineSegment& line : lines) {
-            double t_opt = intersect(ray, line);
-            if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
-                t = t_opt;
-                newDirection = mirrorDirectionOverTangentVector(ray, normalize(line.end - line.start));
+    for (Ray ray : rays) {
+            for (int i = 0; i < 1000; ++i) {
+                double t = std::numeric_limits<double>::infinity();
+                Point2d newDirection;
+
+                LineSegment lineHit;
+                CircularArc arcHit;
+                bool hitLine;
+                
+
+                for (LineSegment& line : lines) {
+                    double t_opt = intersect(ray, line);
+                    if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
+                        t = t_opt;
+                        hitLine = true;
+                        lineHit = line;
+                    }
+                }
+                
+                for (CircularArc& arc : arcs) {
+                    double t_opt = intersect(ray, arc);
+                    if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
+                        t = t_opt;
+                        hitLine = false;
+                        arcHit = arc;
+                    }
+                }
+                
+                if (t != std::numeric_limits<double>::infinity()) {
+                    std::cout << target(ray, t).x << ' ' << target(ray, t).y << std::endl;
+                    bitmap.drawLineAddColor(lineToTarget(ray, t), ray.intensity * wavelengthToRGB(ray.wavelength));
+                    if (hitLine) {
+                        ray.updateOnCollision(substances[ray.currentSubstance], substances[lineHit.substanceSum - ray.currentSubstance], t, rotate90ccw(normalize(lineHit.end - lineHit.start)), rays);
+                    } else {
+                        ray.updateOnCollision(substances[ray.currentSubstance], substances[arcHit.substanceSum - ray.currentSubstance], t, normalize(target(ray, t) - arcHit.center), rays);
+                    }
+                    
+                } else {
+                    bitmap.drawLineSetColor(lineToTarget(ray, 1000), wavelengthToRGB(ray.wavelength));
+                    break;
+                }
             }
-        }
-        
-        for (CircularArc& arc : arcs) {
-            double t_opt = intersect(ray, arc);
-            if (t_opt < t && t_opt != std::numeric_limits<double>::infinity()) {
-                t = t_opt;
-                newDirection = mirrorDirectionOverNormalVector(ray, normalize(target(ray, t) - arc.center));
-            }
-        }
-        
-        if (t != std::numeric_limits<double>::infinity()) {
-            std::cout << target(ray, t).x << ' ' << target(ray, t).y << std::endl;
-            bitmap.drawLineSetColor(lineToTarget(ray, t), wavelengthToRGB(ray.wavelength));
-            ray = Ray(target(ray, t), newDirection, ray.wavelength, ray.intensity);
-        } else {
-            bitmap.drawLineSetColor(lineToTarget(ray, 1000), wavelengthToRGB(ray.wavelength));
-            break;
-        }
-    }
-    
+        }  
+
     bitmap.save("../run/Bitmap.bmp");
     return 0;
 }
