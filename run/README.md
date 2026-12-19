@@ -24,6 +24,7 @@ Every lightsource is a line segment that radiates perpendicular to its direction
 ```
 lightsource substance x1 y1 x2 y2 color number_of_rays brightness
 ```
+The possible substances are `air`, `diamond`, `quartz-glass`, `soda-lime-glass` and `water`.
 
 ## Run instructions
 
