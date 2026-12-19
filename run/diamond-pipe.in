@@ -1,0 +1,8 @@
+1200 960
+
+arc air diamond 500 195 500 765 285
+line air diamond 500 765 500 757
+arc air diamond 500 757 500 203 -277
+line air diamond 500 203 500 195
+
+lightsource air 5 199.9 5 200.1 white 20 1

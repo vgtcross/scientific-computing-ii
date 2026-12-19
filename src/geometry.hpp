@@ -38,12 +38,12 @@ struct Ray {
     // (direction is a unit vector)
     Point2d start, direction;
     double wavelength, intensity;
-    int colissions;
+    int collisions;
     int currentSubstance;
 
     Ray();
     Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int currentSubstance);
-    Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int currentSubstance, int colissions);
+    Ray(Point2d start, Point2d direction, double wavelenght, double intensity, int currentSubstance, int collisions);
 
     void updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& unitNormalVector, std::vector<Ray>& rays);
 };
@@ -62,6 +62,6 @@ double reflectionCoefficient(const Substance& from, const Substance& to, const R
 
 Point2d refractionDirection(const Substance& from, const Substance& to, const Ray& ray, const Point2d& unitNormalVector);
 
-double intersect(const Ray& r, const LineSegment& l);
+double intersect(const Ray& ray, const LineSegment& line);
 
-double intersect(const Ray& r, const CircularArc& c);
+double intersect(const Ray& ray, const CircularArc& arc);

@@ -27,20 +27,21 @@ CircularArc::CircularArc(double x1, double y1, double x2, double y2, double d, i
 Ray::Ray() {}
 
 Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int currentSubstance) 
-    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), currentSubstance(currentSubstance), colissions(0) {}
+    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), currentSubstance(currentSubstance), collisions(0) {}
 
 Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, int currentSubstance, int colissions) 
-    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), currentSubstance(currentSubstance), colissions(colissions) {}
+    : start(start), direction(direction), wavelength(wavelength), intensity(intensity), currentSubstance(currentSubstance), collisions(collisions) {}
 
 void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& unitNormalVector, std::vector<Ray>& rays) {
     Point2d refractionVector = refractionDirection(from, to, *this, unitNormalVector);
     const double temporaryAttenuationFactor = 0.9;
     intensity *= temporaryAttenuationFactor;
+    collisions++;
     // total reflection check
     if (squareNorm(refractionVector) >= 0.5) {
         // refracted ray
         double SchlickFactor = reflectionCoefficient(from, to, *this, unitNormalVector);
-        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1.0 - SchlickFactor), to.index, colissions++);
+        Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1.0 - SchlickFactor), to.index, collisions);
         rays.push_back(newRay);
         intensity *= SchlickFactor;
     }

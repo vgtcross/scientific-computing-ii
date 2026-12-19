@@ -1,6 +1,6 @@
-### Input format
+## Input format
 
-The input file should be formatted as
+Input files should have a `.in` ending. Input files should be formatted as
 ```
 width height
 
@@ -24,3 +24,7 @@ Every lightsource is a line segment that radiates perpendicular to its direction
 ```
 lightsource substance x1 y1 x2 y2 color number_of_rays brightness
 ```
+
+## Run instructions
+
+After compiling the project, you can run the project by executing the file `../build/main`. The first and only command line argument should be the name of your input file (no path required), which should be located inside `/run`. The program creates a corresponding output file in `/run`.
