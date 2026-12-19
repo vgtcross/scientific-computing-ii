@@ -64,5 +64,5 @@ public:
     
     void drawArcSetColor(const CircularArc& arc, const Color& color);
 
-    void save(const char* path);
+    void save(std::string path);
 };

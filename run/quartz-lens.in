@@ -4,3 +4,5 @@ arc air quartz-glass 200 300 200 900 50
 arc air quartz-glass 400 300 400 900 -50
 line air quartz-glass 200 300 400 300
 line air quartz-glass 200 900 400 900
+
+lightsource air 5 400 5 600 500 1000 0.2

@@ -4,11 +4,18 @@
 #include <fstream>
 #include <iostream>
 
-int main() {
-    int width;    
+int main(int argc, char** argv) {
+    std::string filename(argv[1]);
+    
+    if (filename.size() < 3 || filename.substr(filename.size()-3) != ".in") {
+        std::cout << "The input file should be a .in file.";
+        return 0;
+    }
+    
+    int width;
     int height;
 
-    std::ifstream fin("../run/test-geometry.txt");
+    std::ifstream fin("../run/" + filename);
     fin >> width >> height;
     
     Bitmap bitmap(width, height);
@@ -30,55 +37,78 @@ int main() {
     substances.push_back(Substance("water"));
     
     std::string geometry;
-    std::string insideSubstance;
-    std::string outsideSubstance;
     
     std::vector<LineSegment> lines;
     std::vector<CircularArc> arcs;
+    std::vector<Ray> rays;
     
     while (fin >> geometry) {
-        fin >> insideSubstance;
-        fin >> outsideSubstance;
-        
-        int substanceSum = 0;
-
-        if (insideSubstance != outsideSubstance)
-        {
-            if (insideSubstance == "air" || outsideSubstance == "air") substanceSum += 1;
-            if (insideSubstance == "diamond" || outsideSubstance == "diamond") substanceSum += 2;
-            if (insideSubstance == "quartz-glass" || outsideSubstance == "quartz-glass") substanceSum += 3;
-            if (insideSubstance == "soda-lime-glass" || outsideSubstance == "soda-lime-glass") substanceSum += 4;
-            if (insideSubstance == "water" || outsideSubstance == "water") substanceSum += 5;
-        }
-
-        if (geometry == "line") {
-
+        if (geometry == "lightsource") {
+            std::string substance;
+            fin >> substance;
+            
             double x1, y1, x2, y2;
             fin >> x1 >> y1 >> x2 >> y2;
             
-            lines.push_back(LineSegment(Point2d(x1, y1), Point2d(x2, y2), substanceSum));
-            bitmap.drawLineSetColor(lines.back(), Color(0.5, 0.5, 0.5));
-        } else if (geometry == "arc") {
-            double x1, y1, x2, y2, d;
-            fin >> x1 >> y1 >> x2 >> y2 >> d;
+            std::string color;
+            fin >> color;
             
-            arcs.push_back(CircularArc{x1, y1, x2, y2, d, substanceSum});
-            bitmap.drawArcSetColor(arcs.back(), Color(0.5, 0.5, 0.5));
+            int numberOfRays;
+            fin >> numberOfRays;
+            
+            double brightness;
+            fin >> brightness;
+            
+            Point2d a(x1, y1), b(x2, y2);
+            Point2d rayDirection = rotate90ccw(normalize(a - b));
+            Point2d step = (b - a) / (numberOfRays - 1);
+            
+            double intensity = brightness * norm(b - a) / numberOfRays;
+            
+            for (int i = 0; i < numberOfRays; ++i) {
+                if (color == "white") {
+                    for (int j = 380; j <= 720; ++j) {
+                        rays.push_back(Ray(a + i*step, rayDirection, j, intensity, Substance(substance).index));
+                    }
+                } else {
+                    rays.push_back(Ray(a + i*step, rayDirection, std::stod(color), intensity, Substance(substance).index));
+                }
+            }
         } else {
-            std::cerr << "Geometry doesn't work :3\n";
-            return 0;
+            std::string insideSubstance;
+            std::string outsideSubstance;
+            fin >> insideSubstance >> outsideSubstance;
+            
+            int substanceSum = 0;
+
+            if (insideSubstance != outsideSubstance)
+            {
+                if (insideSubstance == "air" || outsideSubstance == "air") substanceSum += 1;
+                if (insideSubstance == "diamond" || outsideSubstance == "diamond") substanceSum += 2;
+                if (insideSubstance == "quartz-glass" || outsideSubstance == "quartz-glass") substanceSum += 3;
+                if (insideSubstance == "soda-lime-glass" || outsideSubstance == "soda-lime-glass") substanceSum += 4;
+                if (insideSubstance == "water" || outsideSubstance == "water") substanceSum += 5;
+            }
+
+            if (geometry == "line") {
+
+                double x1, y1, x2, y2;
+                fin >> x1 >> y1 >> x2 >> y2;
+                
+                lines.push_back(LineSegment(Point2d(x1, y1), Point2d(x2, y2), substanceSum));
+                bitmap.drawLineSetColor(lines.back(), Color(0.5, 0.5, 0.5));
+            } else if (geometry == "arc") {
+                double x1, y1, x2, y2, d;
+                fin >> x1 >> y1 >> x2 >> y2 >> d;
+                
+                arcs.push_back(CircularArc{x1, y1, x2, y2, d, substanceSum});
+                bitmap.drawArcSetColor(arcs.back(), Color(0.5, 0.5, 0.5));
+            } else {
+                std::cerr << "Geometry doesn't work :3\n";
+                return 0;
+            }
         }
     }
-    
-    std::vector<Ray> rays;
-    
-    for (int i = 0; i < 1000; ++i) {
-        rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 380 + 0.3*i, 0.002, 1));
-    }
-    // rays.push_back(Ray(Point2d(5, 200), Point2d(1.0, 0.0), 670, 1, 1));
-    // rays.push_back(Ray(Point2d(5, 300), Point2d(1.0, 0.0), 640, 1, 1));
-    // rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 610, 1, 1));
-    // rays.push_back(Ray(Point2d(5, 500), Point2d(1.0, 0.0), 580, 1, 1));
     
     for (int rayIndex = 0; rayIndex < rays.size(); rayIndex++) {
         Ray ray = rays[rayIndex];
@@ -125,7 +155,9 @@ int main() {
             }
         }
     }
-
-    bitmap.save("../run/Bitmap.bmp");
+    
+    filename = filename.substr(0, filename.size()-3);
+    filename += "-out.bmp";
+    bitmap.save("../run/" + filename);
     return 0;
 }

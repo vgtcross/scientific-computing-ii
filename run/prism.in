@@ -1,0 +1,7 @@
+1200 960
+
+line air diamond 100 400 300 400
+line air diamond 300 400 200 539
+line air diamond 200 539 100 400
+
+lightsource air 5 479 5 481 white 10 1

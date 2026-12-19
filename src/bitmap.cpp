@@ -255,7 +255,7 @@ void Bitmap::drawArcAddColor(const CircularArc& arc, const Color& color) {
     drawArc(arc, color, [this](Point2d point, const Color& c) {this->addColor(point, c);});
 }
 
-void Bitmap::save(const char* path) {
+void Bitmap::save(std::string path) {
     std::ofstream file;
     file.open(path, std::ios::binary);
 
