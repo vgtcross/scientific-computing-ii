@@ -72,7 +72,10 @@ int main() {
     
     std::vector<Ray> rays;
 
-    rays.push_back(Ray(Point2d(130, 0), Point2d(0.1, 0.995), 670, 1, 1));
+    rays.push_back(Ray(Point2d(5, 200), Point2d(1.0, 0.0), 670, 0.25, 1));
+    rays.push_back(Ray(Point2d(5, 300), Point2d(1.0, 0.0), 640, 0.25, 1));
+    rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 610, 0.25, 1));
+    rays.push_back(Ray(Point2d(5, 500), Point2d(1.0, 0.0), 580, 0.25, 1));
     
     for (int rayIndex = 0; rayIndex < rays.size(); rayIndex++) {
         Ray ray = rays[rayIndex];
@@ -113,7 +116,7 @@ int main() {
                 }
                 
             } else {
-                bitmap.drawLineSetColor(lineToTarget(ray, 1000), wavelengthToRGB(ray.wavelength));
+                bitmap.drawLineAddColor(lineToTarget(ray, 1000), ray.intensity * wavelengthToRGB(ray.wavelength));
                 break;
             }
         }

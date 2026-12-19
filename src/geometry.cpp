@@ -110,7 +110,7 @@ double reflectionCoefficient(const Substance& from, const Substance& to, const R
     double refractiveIndex_from = refractiveIndex(from, ray.wavelength);
     double refractiveIndex_to = refractiveIndex(to, ray.wavelength);
     double R_0 = std::pow((refractiveIndex_from - refractiveIndex_to) / (refractiveIndex_from + refractiveIndex_to), 2);
-    double cosTheta = dot(ray.direction, unitNormalVector);
+    double cosTheta = std::abs(dot(ray.direction, unitNormalVector));
     return R_0 + (1 - R_0) * std::pow(1 - cosTheta, 5);
 }
 
