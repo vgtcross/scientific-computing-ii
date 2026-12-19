@@ -63,7 +63,8 @@ int main(int argc, char** argv) {
             Point2d rayDirection = rotate90ccw(normalize(a - b));
             Point2d step = (b - a) / (numberOfRays - 1);
             
-            double intensity = brightness * norm(b - a) / numberOfRays;
+            double intensity = brightness * std::max(norm(b - a), 1.0) / numberOfRays;
+            if (color == "white") intensity /= 20;
             
             for (int i = 0; i < numberOfRays; ++i) {
                 if (color == "white") {
