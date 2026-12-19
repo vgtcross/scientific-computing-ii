@@ -118,9 +118,9 @@ Color wavelengthToRGB(double wavelength) {
     }
 
     Color color(
-        red == 0.0 ? 0 : (int)std::pow(red * intensityFactor, gamma),
-        green == 0.0 ? 0 : (int)std::pow(green * intensityFactor, gamma),
-        blue == 0.0 ? 0 : (int)std::pow(blue * intensityFactor, gamma)
+        red   == 0.0 ? 0 : std::pow(red   * intensityFactor, gamma),
+        green == 0.0 ? 0 : std::pow(green * intensityFactor, gamma),
+        blue  == 0.0 ? 0 : std::pow(blue  * intensityFactor, gamma)
     );
 
     return color;
@@ -366,9 +366,9 @@ void Bitmap::save(const char* path) {
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             Color color = getColor(x, y);
-            char r = static_cast<char>(color.r * 255.0);
-            char g = static_cast<char>(color.g * 255.0);
-            char b = static_cast<char>(color.b * 255.0);
+            char r = static_cast<char>(std::min(color.r, 1.0) * 255.0);
+            char g = static_cast<char>(std::min(color.g, 1.0) * 255.0);
+            char b = static_cast<char>(std::min(color.b, 1.0) * 255.0);
             
             char char_color[3] = {b, g, r}; // reserved because file format
             file.write(char_color, 3);

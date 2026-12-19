@@ -57,13 +57,13 @@ int main() {
             fin >> x1 >> y1 >> x2 >> y2;
             
             lines.push_back(LineSegment(Point2d(x1, y1), Point2d(x2, y2), substanceSum));
-            bitmap.drawLineSetColor(lines.back(), Color(0.0, 1.0, 0.0));
+            bitmap.drawLineSetColor(lines.back(), Color(0.5, 0.5, 0.5));
         } else if (geometry == "arc") {
             double x1, y1, x2, y2, d;
             fin >> x1 >> y1 >> x2 >> y2 >> d;
             
             arcs.push_back(CircularArc{x1, y1, x2, y2, d, substanceSum});
-            bitmap.drawArcSetColor(arcs.back(), Color(0.0, 1.0, 0.0));
+            bitmap.drawArcSetColor(arcs.back(), Color(0.5, 0.5, 0.5));
         } else {
             std::cerr << "Geometry doesn't work :3\n";
             return 0;
@@ -71,12 +71,14 @@ int main() {
     }
     
     std::vector<Ray> rays;
-
-    rays.push_back(Ray(Point2d(5, 200), Point2d(1.0, 0.0), 670, 0.25, 1));
-    rays.push_back(Ray(Point2d(5, 300), Point2d(1.0, 0.0), 640, 0.25, 1));
-    rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 610, 0.25, 1));
-    rays.push_back(Ray(Point2d(5, 500), Point2d(1.0, 0.0), 580, 0.25, 1));
-    rays.push_back(Ray(Point2d(605, 500), Point2d(-0.707, 0.707), 580, 0.25, 1));
+    
+    for (int i = 0; i < 1000; ++i) {
+        rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 380 + 0.3*i, 0.002, 1));
+    }
+    // rays.push_back(Ray(Point2d(5, 200), Point2d(1.0, 0.0), 670, 1, 1));
+    // rays.push_back(Ray(Point2d(5, 300), Point2d(1.0, 0.0), 640, 1, 1));
+    // rays.push_back(Ray(Point2d(5, 400), Point2d(1.0, 0.0), 610, 1, 1));
+    // rays.push_back(Ray(Point2d(5, 500), Point2d(1.0, 0.0), 580, 1, 1));
     
     for (int rayIndex = 0; rayIndex < rays.size(); rayIndex++) {
         Ray ray = rays[rayIndex];
@@ -118,7 +120,7 @@ int main() {
                 }
                 
             } else {
-                bitmap.drawLineAddColor(lineToTarget(ray, 1000), ray.intensity * wavelengthToRGB(ray.wavelength));
+                bitmap.drawLineAddColor(lineToTarget(ray, 2000), ray.intensity * wavelengthToRGB(ray.wavelength));
                 break;
             }
         }

@@ -34,10 +34,10 @@ Ray::Ray(Point2d start, Point2d direction, double wavelength, double intensity, 
 
 void Ray::updateOnCollision(const Substance& from, const Substance& to, double t, const Point2d& unitNormalVector, std::vector<Ray>& rays) {
     Point2d refractionVector = refractionDirection(from, to, *this, unitNormalVector);
-    const double temporaryAttenuationFactor = 0.69;
+    const double temporaryAttenuationFactor = 0.9;
     intensity *= temporaryAttenuationFactor;
     // total reflection check
-    if (squareNorm(refractionVector) >= 0.5){
+    if (squareNorm(refractionVector) >= 0.5) {
         // refracted ray
         double SchlickFactor = reflectionCoefficient(from, to, *this, unitNormalVector);
         Ray newRay = Ray(target(*this, t), refractionVector, wavelength, intensity * (1.0 - SchlickFactor), to.index, colissions++);
@@ -52,7 +52,6 @@ Substance::Substance() : A(1), B(0), C(0), index(0) {}
 
 Substance::Substance(std::string name) {
     // Approximations for the visible spectrum [380, 780] nm
-    // More details in ../misc/refractive_index_data/README.md
     if (name == "air") {
         A = 1.000273;
         B = 0;
