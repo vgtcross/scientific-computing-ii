@@ -28,7 +28,6 @@ struct CircularArc {
     double radius;
     int substanceSum;
     
-    // explanation todo
     CircularArc();
     CircularArc(double x1, double y1, double x2, double y2, double d, int substanceSum);
 };
